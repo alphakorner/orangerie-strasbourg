@@ -1,0 +1,3348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<title>Groupes, anniversaires & séminaires | BadBowl Strasbourg</title>
+<meta name="description" content="Anniversaires, EVJF, EVG, séminaires et arbres de Noël CSE au BadBowl : formules groupes dès 20 personnes, cocktails dînatoires et devis sur demande.">
+<meta property="og:title" content="Groupes, anniversaires & séminaires | BadBowl Strasbourg">
+<meta property="og:description" content="Anniversaires, EVJF, EVG, séminaires et arbres de Noël CSE au BadBowl : formules groupes dès 20 personnes, cocktails dînatoires et devis sur demande.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..800&family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   1 · PRIMITIVES
+   Le socle est un graphite tiede — le batiment lui-meme est en beton prefabrique
+   a base d'argile, pas en noir de studio. Les trois univers viennent ensuite
+   poser leur propre lumiere par-dessus.
+   ========================================================================== */
+:root{
+  --ink-950:#07080c;
+  --ink-900:#0d0f15;
+  --ink-850:#12141b;
+  --ink-800:#171a22;
+  --ink-700:#232733;
+  --line:#2b3040;
+  --line-soft:#1d212b;
+
+  --bone-50:#ffffff;
+  --bone-200:#f3f5f9;
+  --bone-300:#eaedf3;
+  --bone-500:#d5dae4;
+  --bone-600:#bcc3d0;
+
+  /* --- univers 01 · le bowling : la nuit bleue, le deck rouge, le lavis cyan */
+  --u1-accent:#ff1744;
+  --u1-second:#00d9ff;
+  --u1-field:#07080c;
+  --u1-wash:255,23,68;
+
+  /* --- univers 02 · le jeu : le feutre bleu, le laiton des queues */
+  --u2-accent:#00c2ff;
+  --u2-second:#7fe3ff;
+  --u2-field:#050b12;
+  --u2-wash:0,194,255;
+
+  /* --- univers 03 · la table : l'ambre des luminaires, l'olivier */
+  --u3-accent:#e8b33c;
+  --u3-second:#c9713f;
+  --u3-field:#120e09;
+  --u3-wash:232,179,60;
+
+  /* --- ambiance courante, interpolee au scroll --- */
+  --now-field:#07080c;
+  --now-accent:#ff1744;
+  --now-wash:255,23,68;
+  --now-glow:0;
+
+  /* --- univers actif dans une section (redefini par .uni--*) --- */
+  --u-accent:var(--u1-accent);
+  --u-second:var(--u1-second);
+  --u-field:var(--ink-950);
+
+  --disp:'Epilogue', 'Helvetica Neue', Arial, sans-serif;
+  --sans:'Manrope', system-ui, -apple-system, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+
+  --gut:clamp(20px, 5.2vw, 84px);
+  --maxw:1240px;
+  --r:18px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ background:var(--ink-950); scroll-behavior:smooth; }
+body{
+  background:var(--now-field);
+  color:var(--bone-50);
+  font-family:var(--sans);
+  font-size:16px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; }
+[id]{ scroll-margin-top:104px; }
+::selection{ background:var(--now-accent); color:#fff; }
+a:focus-visible,button:focus-visible{ outline:2px solid var(--now-accent); outline-offset:4px; border-radius:6px; }
+
+/* nappe d'ambiance : une seule couche fixe, composite, jamais repeinte */
+#wash{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(80vw 70vh at 12% 8%,  rgba(var(--now-wash), .16), transparent 62%),
+    radial-gradient(70vw 60vh at 92% 78%, rgba(var(--now-wash), .10), transparent 64%);
+  opacity:calc(.45 + var(--now-glow) * .55);
+}
+#grain{
+  position:fixed; inset:-120%; z-index:2; pointer-events:none; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 7s steps(6) infinite;
+}
+@keyframes grain{
+  0%{transform:translate3d(0,0,0)} 20%{transform:translate3d(-2%,1%,0)}
+  40%{transform:translate3d(1%,-2%,0)} 60%{transform:translate3d(-1%,2%,0)}
+  80%{transform:translate3d(2%,-1%,0)} 100%{transform:translate3d(0,0,0)}
+}
+.page{ position:relative; z-index:3; }
+
+/* ============================================================================
+   2 · TYPOGRAPHIE
+   Serif editoriale a fort contraste pour la voix du lieu ; grotesque etroite
+   pour la lecture ; mono pour tout ce qui est une donnee (prix, horaires).
+   ========================================================================== */
+h1,h2,h3,h4{ margin:0; font-weight:400; }
+.disp{
+  font-family:var(--disp); font-weight:800;
+  /* L'axe optique est la raison du choix : la fonte se recoupe elle-meme selon
+     le corps. En grand elle serre ses approches et affine ses jonctions ; en
+     petit elle les ouvre. Une fonte a taille unique fait l'inverse. */
+  text-transform:uppercase; letter-spacing:-.032em; line-height:.9;
+}
+.disp em{ font-style:normal; color:var(--u-accent); }
+.t-hero{ font-size:clamp(32px,7vw,88px); }
+.t-2{ font-size:clamp(24px,4.3vw,47px); letter-spacing:-.026em; }
+.t-3{ font-size:clamp(19px,2.5vw,29px); letter-spacing:-.018em; }
+.kicker{
+  font-family:var(--mono); font-size:11px; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--u-accent); margin:0 0 22px;
+  display:flex; align-items:center; gap:14px;
+}
+.kicker::before{ content:''; width:34px; height:1px; background:currentColor; flex:0 0 auto; }
+.lead{ font-size:clamp(16px,1.75vw,19.5px); line-height:1.72; color:var(--bone-300); max-width:60ch; margin:0 0 20px; }
+.body{ color:var(--bone-500); font-size:15.5px; line-height:1.75; margin:0 0 16px; max-width:62ch; }
+.tiny{ font-family:var(--mono); font-size:11.5px; line-height:1.85; color:var(--bone-600); letter-spacing:.02em; }
+
+/* ============================================================================
+   3 · MOUVEMENT — quatre primitives, rien d'autre
+   Masque de ligne, fondu montant, devoilement d'image, trait qui se trace.
+   Uniquement transform / opacity / clip-path.
+   ========================================================================== */
+.m-line{ display:block; overflow:hidden; }
+.m-line > span{ display:block; transform:translate3d(0,112%,0); transition:transform 1.05s var(--ease); will-change:transform; }
+.in .m-line > span, .m-line.in > span{ transform:none; }
+
+.m-up{ opacity:0; transform:translate3d(0,22px,0); transition:opacity .85s var(--ease), transform .85s var(--ease); }
+.in .m-up, .m-up.in{ opacity:1; transform:none; }
+
+.m-img{ overflow:hidden; clip-path:inset(0 0 100% 0 round var(--r)); transition:clip-path 1.15s var(--ease); }
+.m-img img{ transform:scale(1.14); transition:transform 1.5s var(--ease); will-change:transform; }
+.in .m-img, .m-img.in{ clip-path:inset(0 0 0 0 round var(--r)); }
+.in .m-img img, .m-img.in img{ transform:scale(1); }
+
+.m-rule{ height:1px; background:var(--line); transform:scaleX(0); transform-origin:0 50%; transition:transform 1.1s var(--ease); }
+.in .m-rule, .m-rule.in{ transform:scaleX(1); }
+
+.d1{ transition-delay:.08s } .d2{ transition-delay:.16s } .d3{ transition-delay:.24s }
+.d4{ transition-delay:.32s } .d5{ transition-delay:.40s } .d6{ transition-delay:.48s }
+
+/* ============================================================================
+   4 · NAVIGATION
+   ========================================================================== */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  padding:22px var(--gut);
+  transition:padding .45s var(--ease), background-color .45s ease, border-color .45s ease, backdrop-filter .45s ease;
+  border-bottom:1px solid transparent;
+}
+.nav.stuck{
+  padding:12px var(--gut);
+  background:rgba(11,11,14,.74);
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  border-bottom-color:var(--line-soft);
+}
+.brand{ display:flex; align-items:center; gap:12px; text-decoration:none; }
+.brand-mark{
+  width:30px; height:30px; border-radius:50%; flex:0 0 auto; position:relative;
+  background:radial-gradient(circle at 33% 27%, #ff7a86, var(--now-accent) 48%, #4b0710 100%);
+}
+.brand-mark i{ position:absolute; width:4.4px; height:4.4px; border-radius:50%; background:var(--ink-950); }
+.brand-mark i:nth-child(1){ top:7px; left:8px }
+.brand-mark i:nth-child(2){ top:6px; left:16px }
+.brand-mark i:nth-child(3){ top:14px; left:12px }
+.brand-txt b{ display:block; font-family:var(--disp); font-weight:800; text-transform:uppercase; font-size:19px; letter-spacing:-.018em; line-height:1 }
+.brand-txt span{ display:block; font-family:var(--mono); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--bone-600); margin-top:3px }
+.navlinks{ display:flex; gap:30px; font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
+.navlinks a{ color:var(--bone-500); text-decoration:none; position:relative; padding-bottom:4px; transition:color .3s ease; }
+.navlinks a::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--now-accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .45s var(--ease); }
+.navlinks a:hover{ color:var(--bone-50); }
+.navlinks a:hover::after{ transform:scaleX(1); }
+@media (max-width:1040px){ .navlinks{ display:none } }
+@media (max-width:400px){ .brand-txt span{ display:none } }
+
+/* ============================================================================
+   5 · BOUTONS
+   ========================================================================== */
+.btn{
+  display:inline-flex; align-items:center; gap:12px; text-decoration:none;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase;
+  padding:16px 26px; border-radius:999px; border:1px solid transparent;
+  transition:transform .45s var(--ease), background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+.btn svg{ width:13px; height:13px; flex:0 0 auto; transition:transform .45s var(--ease); }
+.btn:hover svg{ transform:translateX(4px); }
+.btn--solid{ background:var(--u-accent); color:#0b0b0e; }
+.btn--solid:hover{ transform:translateY(-2px); }
+.btn--line{ border-color:var(--line); color:var(--bone-200); }
+.btn--line:hover{ border-color:var(--u-accent); color:#fff; }
+.btnrow{ display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+
+/* ============================================================================
+   6 · HERO — une seule vue, un seul plan, zero effet gratuit
+   ========================================================================== */
+.hero{ position:relative; min-height:172svh; display:block; }
+.hero .stage-sticky{ flex-direction:column; justify-content:flex-end; align-items:stretch; }
+.hero-scrim{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  /* Meme voile que les deux autres plateaux : on assombrit sous le texte, pas
+     devant l'objet. Un aplat opaque en bas enterrait la boule. */
+  background:linear-gradient(180deg,
+    rgba(7,8,12,.30) 0%, rgba(7,8,12,.02) 20%, rgba(7,8,12,.06) 46%,
+    rgba(7,8,12,.74) 78%, rgba(7,8,12,.95) 100%);
+}
+.hero-in{ position:relative; z-index:2; width:100%; max-width:var(--maxw); margin:0 auto; padding:0 var(--gut) clamp(34px,7vh,84px); }
+
+.hero .kicker{ color:var(--bone-300); }
+.hero .kicker::before{ background:var(--u1-accent); }
+.hero h1{ margin:0 0 26px; }
+.hero h1 em{ color:var(--u1-accent); }
+.hero .lead{ max-width:52ch; }
+
+/* les trois portes : leur propre bande, sous le plateau */
+.doorstrip{
+  position:relative; z-index:3;
+  max-width:var(--maxw); margin:0 auto;
+  padding:0 var(--gut) clamp(30px,6vh,72px);
+}
+.doors{ display:grid; gap:1px; background:var(--line-soft); border-top:1px solid var(--line-soft); }
+@media (min-width:860px){ .doors{ grid-template-columns:repeat(3,1fr); border:1px solid var(--line-soft); border-radius:var(--r); overflow:hidden; } }
+.door{
+  position:relative; display:block; text-decoration:none; padding:26px 24px 24px;
+  background:rgba(9,10,15,.72); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  transition:background-color .5s ease;
+}
+.door::before{ content:''; position:absolute; left:0; right:0; top:0; height:2px; background:var(--dc); transform:scaleX(0); transform-origin:0 50%; transition:transform .6s var(--ease); }
+.door:hover{ background:rgba(22,23,29,.8); }
+.door:hover::before,.door:focus-visible::before{ transform:scaleX(1); }
+.door .no{ font-family:var(--mono); font-size:10.5px; letter-spacing:.24em; color:var(--dc); }
+.door .nm{ font-family:var(--disp); font-weight:800; text-transform:uppercase; letter-spacing:-.022em; font-size:clamp(20px,2.1vw,27px); margin:12px 0 7px; display:block; }
+.door .ds{ font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--bone-600); }
+.door .go{ position:absolute; right:24px; bottom:24px; color:var(--dc); opacity:0; transform:translateX(-6px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
+.door:hover .go{ opacity:1; transform:none; }
+.d-1{ --dc:var(--u1-accent) } .d-2{ --dc:var(--u2-accent) } .d-3{ --dc:var(--u3-accent) }
+
+/* ============================================================================
+   7 · GRILLE DE PAGE
+   ========================================================================== */
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); }
+.sect{ padding:clamp(84px,13vh,168px) 0; position:relative; }
+.sect--sm{ padding:clamp(56px,8vh,104px) 0; }
+.split{ display:grid; gap:clamp(28px,4.4vw,72px); grid-template-columns:1fr; align-items:start; }
+@media (min-width:940px){
+  .split{ grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); align-items:center; }
+  .split--rev > *:first-child{ order:2 }
+  .split--top{ align-items:start }
+}
+
+figure{ margin:0; }
+.shot{ position:relative; border-radius:var(--r); overflow:hidden; background:var(--ink-900); }
+.shot img{ width:100%; height:auto; }
+.shot--43 img{ aspect-ratio:4/3; object-fit:cover; }
+.shot--169 img{ aspect-ratio:16/9; object-fit:cover; }
+.shot figcaption{
+  position:absolute; left:0; right:0; bottom:0; padding:52px 20px 16px;
+  background:linear-gradient(transparent, rgba(6,9,15,.9));
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--bone-500);
+}
+
+/* ============================================================================
+   8 · CHIFFRES — filets, pas de cartes
+   ========================================================================== */
+.figs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:0; margin-top:clamp(44px,7vh,90px); border-top:1px solid var(--line-soft); }
+.fig{ padding:30px 26px 30px 0; border-bottom:1px solid var(--line-soft); }
+@media (min-width:640px){ .fig + .fig{ padding-left:26px; border-left:1px solid var(--line-soft); } }
+.fig b{ display:block; font-family:var(--disp); font-weight:800; font-size:clamp(40px,5vw,62px); line-height:1; letter-spacing:-.03em; }
+.fig b em{ font-style:normal; color:var(--u-accent); }
+.fig span{ display:block; margin-top:12px; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--bone-600); line-height:1.8; }
+
+/* ============================================================================
+   9 · UNIVERS — chaque bande repose sa propre lumiere
+   ========================================================================== */
+.uni{ position:relative; }
+.uni--1{ --u-accent:var(--u1-accent); --u-second:var(--u1-second); }
+.uni--2{ --u-accent:var(--u2-accent); --u-second:var(--u2-second); }
+.uni--3{ --u-accent:var(--u3-accent); --u-second:var(--u3-second); }
+.uni::before{
+  content:''; position:absolute; left:var(--gut); right:var(--gut); top:0; height:1px;
+  background:linear-gradient(90deg, var(--u-accent), transparent 46%);
+  opacity:.55;
+}
+.uni-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:18px 26px; margin-bottom:clamp(28px,4vh,52px); }
+.uni-no{ font-family:var(--mono); font-size:11px; letter-spacing:.26em; color:var(--u-accent); }
+.uni-tag{ font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--bone-600); margin-left:auto; }
+
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 0; padding:0; list-style:none; }
+.chips li{
+  font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--bone-500);
+  border:1px solid var(--line-soft); border-radius:999px; padding:8px 15px;
+  transition:border-color .4s ease, color .4s ease;
+}
+.chips li:hover{ border-color:var(--u-accent); color:var(--bone-50); }
+
+/* tableaux de donnees */
+.data{ border:1px solid var(--line-soft); border-radius:var(--r); padding:24px; background:rgba(17,18,23,.5); }
+.data + .data{ margin-top:14px; }
+.data h4{ font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--u-accent); margin:0 0 18px; }
+.tbl{ width:100%; border-collapse:collapse; font-family:var(--mono); font-size:12.5px; }
+.tbl th,.tbl td{ padding:10px 6px; border-bottom:1px solid var(--line-soft); text-align:right; white-space:nowrap; }
+.tbl th:first-child,.tbl td:first-child{ text-align:left; white-space:normal; }
+.tbl thead th{ font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--bone-600); font-weight:500; }
+.tbl tbody td{ color:var(--bone-300); }
+.tbl tbody td.up{ color:var(--u-accent); }
+.tbl tbody tr:last-child td{ border-bottom:0; }
+.scrollx{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.cols2{ display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); }
+
+/* table de billard dessinee — illustration assumee, en attente du cliche */
+.pool{ width:100%; height:auto; border-radius:var(--r); display:block; }
+.mini{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+.mini .shot img{ aspect-ratio:1/1; object-fit:cover; }
+@media (max-width:520px){ .mini{ grid-template-columns:1fr } }
+
+/* ============================================================================
+   10 · BLOC ENTREPRISES
+   ========================================================================== */
+.tiles{ display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,282px),1fr)); margin-top:clamp(30px,4vh,54px); }
+.tile{ border:1px solid var(--line-soft); border-radius:var(--r); padding:28px 26px 30px; background:rgba(17,18,23,.42); transition:border-color .45s ease, transform .55s var(--ease); }
+.tile:hover{ border-color:var(--u-accent); transform:translateY(-3px); }
+.tile .no{ font-family:var(--mono); font-size:10.5px; letter-spacing:.22em; color:var(--u-accent); }
+.tile h3{ font-family:var(--disp); font-weight:800; text-transform:uppercase; letter-spacing:-.02em; font-size:22px; margin:14px 0 10px; }
+.tile p{ margin:0; color:var(--bone-500); font-size:14.5px; line-height:1.75; }
+.tile strong{ color:var(--bone-200); font-weight:500; }
+
+/* ============================================================================
+   11 · INFOS + PIED
+   ========================================================================== */
+.infos{ display:grid; gap:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); border-top:1px solid var(--line-soft); }
+.info{ padding:30px 26px 30px 0; border-bottom:1px solid var(--line-soft); }
+@media (min-width:640px){ .info + .info{ padding-left:26px; border-left:1px solid var(--line-soft); } }
+.info h4{ font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--u-accent); margin:0 0 16px; }
+.info p{ margin:0 0 8px; font-size:15px; line-height:1.72; color:var(--bone-300); }
+.info a{ text-decoration:none; border-bottom:1px solid var(--line); transition:border-color .35s ease; }
+.info a:hover{ border-bottom-color:var(--u-accent); }
+.info .tiny{ margin-top:12px; }
+
+.foot{ border-top:1px solid var(--line-soft); padding:56px 0 40px; }
+.footgrid{ display:flex; flex-wrap:wrap; gap:34px; justify-content:space-between; align-items:flex-start; }
+.legal{ margin-top:38px; border:1px solid var(--line-soft); border-radius:var(--r); padding:20px 22px; }
+.legal b{ color:var(--u1-accent); font-weight:500; }
+.sig{ margin-top:26px; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--bone-600); }
+
+
+/* ============================================================================
+   11bis · LES PLATEAUX 3D
+   Un seul canvas, fixe, derriere le contenu. Il ne s'allume que sur les trois
+   plateaux — le reste du temps son opacite est a zero et rien n'est rendu.
+   ========================================================================== */
+#scene{ position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0; display:block; width:100%; height:100%; }
+
+.stage{ position:relative; }
+.stage--tall{ min-height:180svh; }
+.stage-sticky{ position:sticky; top:0; height:100svh; display:flex; align-items:flex-end; overflow:hidden; }
+.stage-in{
+  position:relative; z-index:2; width:100%; max-width:var(--maxw); margin:0 auto;
+  padding:0 var(--gut) clamp(34px,7vh,84px);
+}
+.stage-no{
+  font-family:var(--mono); font-size:11px; letter-spacing:.28em; color:var(--u-accent);
+  display:block; margin-bottom:16px;
+}
+.stage-cap{ margin:0; max-width:34ch; }
+.stage-hint{
+  margin:22px 0 0; font-family:var(--mono); font-size:10px; letter-spacing:.3em;
+  text-transform:uppercase; color:var(--bone-600); display:flex; align-items:center; gap:12px;
+}
+.stage-hint::after{ content:''; width:46px; height:1px; background:var(--line); }
+.stage-scrim{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(7,8,12,.55) 0%, transparent 26%, transparent 52%, rgba(7,8,12,.88) 100%);
+}
+
+/* ============================================================================
+   12 · MOUVEMENT AJOUTE — court, tenu, jamais decoratif
+   Chaque geste dure moins d'une seconde et sert la lecture : le balayage
+   annonce l'image, les mots arrivent dans l'ordre ou on les lit, le rail dit
+   ou l'on se trouve. Rien ne boucle sauf la bande, et elle est a peine visible.
+   ========================================================================== */
+
+/* balayage a l'ouverture d'une image */
+.sweep{
+  position:absolute; inset:0; pointer-events:none; opacity:0; z-index:2;
+  background:linear-gradient(180deg, transparent 44%, var(--u-accent) 50%, transparent 56%);
+}
+.m-img.in .sweep, .in .m-img .sweep{ animation:sweep 1.2s var(--ease) forwards; }
+@keyframes sweep{
+  0%{ opacity:0; transform:translate3d(0,-100%,0) }
+  14%{ opacity:.85 }
+  100%{ opacity:0; transform:translate3d(0,100%,0) }
+}
+
+/* les mots d'un chapeau arrivent dans l'ordre de lecture */
+.m-words .w{
+  display:inline-block; opacity:0; transform:translate3d(0,.34em,0);
+  transition:opacity .6s var(--ease), transform .6s var(--ease);
+  will-change:transform, opacity;
+}
+.m-words.in .w{ opacity:1; transform:none; }
+
+/* listes et lignes de tableau : entree en cascade */
+.m-stagger > *{ opacity:0; transform:translate3d(0,9px,0); transition:opacity .52s var(--ease), transform .52s var(--ease); }
+.m-stagger.in > *{ opacity:1; transform:none; }
+
+/* rail d'univers */
+.rail{ position:fixed; left:24px; top:50%; transform:translateY(-50%); z-index:40; display:none; flex-direction:column; gap:20px; }
+@media (min-width:1400px){ .rail{ display:flex } }
+.rail a{ display:flex; align-items:center; gap:11px; text-decoration:none; opacity:.4; transition:opacity .5s var(--ease); }
+.rail a.on{ opacity:1 }
+.rail i{ display:block; width:20px; height:1px; background:var(--bone-500); transform-origin:0 50%; transition:transform .55s var(--ease), background-color .5s ease; }
+.rail a.on i{ transform:scaleX(2); background:var(--now-accent); }
+.rail b{ font-family:var(--mono); font-size:10px; letter-spacing:.2em; font-weight:400; color:var(--bone-500); }
+.rail a.on b{ color:var(--bone-50) }
+.rail span{ font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--bone-600); max-width:0; opacity:0; overflow:hidden; white-space:nowrap; transition:max-width .55s var(--ease), opacity .4s ease; }
+.rail a:hover span, .rail a.on span{ max-width:86px; opacity:1 }
+
+/* bande defilante — le seul element en boucle, volontairement discret */
+.band{ overflow:hidden; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); padding:17px 0; }
+.band-row{ display:flex; width:max-content; will-change:transform; }
+.band-row i{ font-family:var(--mono); font-style:normal; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--bone-600); padding:0 30px; white-space:nowrap; }
+.band-row i b{ color:var(--now-accent); font-weight:400 }
+
+/* lumiere qui suit le pointeur */
+#plight{
+  position:fixed; top:0; left:0; width:540px; height:540px; margin:-270px 0 0 -270px;
+  z-index:1; pointer-events:none; opacity:0; will-change:transform;
+  background:radial-gradient(circle, rgba(var(--now-wash), .11), transparent 62%);
+  transition:opacity .7s ease;
+}
+#plight.on{ opacity:1 }
+
+/* rappel de reservation, mobile seulement, apres le hero */
+.mcta{
+  position:fixed; left:14px; right:14px; bottom:14px; z-index:45; display:none;
+  align-items:center; justify-content:center; gap:10px; text-decoration:none;
+  font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  padding:16px; border-radius:999px; background:var(--now-accent); color:#07080c;
+  transform:translate3d(0,140%,0); transition:transform .65s var(--ease);
+  box-shadow:0 12px 44px rgba(0,0,0,.55);
+}
+@media (max-width:900px){ .mcta{ display:flex } }
+.mcta.on{ transform:none }
+
+/* lien de nav actif */
+.navlinks a.on{ color:var(--bone-50) }
+.navlinks a.on::after{ transform:scaleX(1) }
+
+/* le hero se retire au lieu de disparaitre */
+.hero-in{ will-change:transform, opacity; }
+
+@media (prefers-reduced-motion: reduce){
+  .m-words .w,.m-stagger > *{ opacity:1 !important; transform:none !important; transition:none !important }
+  .sweep{ display:none }
+  #plight{ display:none }
+  .band-row{ transform:none !important }
+}
+
+
+/* ============================================================================
+   13 · COMPOSITION CENTREE
+   Tout l'axe de la page passe au centre : le mot 3D est centre, donc une copie
+   fer a gauche dessous cassait l'alignement. Seuls les TABLEAUX gardent leur
+   alignement de donnees — un libelle a gauche, un prix a droite : c'est la
+   seule facon de comparer deux prix d'un coup d'oeil.
+   ========================================================================== */
+.hero-in, .stage-in, .wrap{ text-align:center; }
+.hero .lead, .lead, .body, .stage-cap{ margin-left:auto; margin-right:auto; }
+.hero .lead{ max-width:52ch; }
+
+.kicker{ justify-content:center; }
+.kicker::after{ content:''; width:34px; height:1px; background:currentColor; flex:0 0 auto; }
+
+.chips{ justify-content:center; }
+.btnrow{ justify-content:center; }
+.uni-head{ justify-content:center; }
+.uni-tag{ margin-left:0; }
+.uni::before{ background:linear-gradient(90deg, transparent, var(--u-accent) 50%, transparent); opacity:.5; }
+
+/* les blocs texte / media s'empilent et se centrent */
+.split{ grid-template-columns:minmax(0,1fr) !important; justify-items:center; }
+.split--rev > *:first-child{ order:0 !important; }
+.split > *{ width:100%; }
+.split figure{ max-width:960px; margin-inline:auto; }
+.shot figcaption{ text-align:center; }
+
+/* chiffres, cartes, tuiles, infos : centres, sans filet lateral qui pousse a gauche */
+.fig{ text-align:center; padding:30px 20px; }
+.fig + .fig{ padding-left:20px; }
+.card, .tile{ text-align:center; }
+.info{ text-align:center; padding:30px 20px; }
+.info + .info{ padding-left:20px; }
+.data h4, .tbl caption{ text-align:center; }
+.data{ text-align:left; }
+.data .tiny{ text-align:center; }
+.pool{ margin-inline:auto; }
+
+/* les trois portes */
+.door{ text-align:center; }
+.door .go{ position:static; display:block; margin:16px auto 0; opacity:.55; transform:none; }
+.door:hover .go{ opacity:1; transform:none; }
+
+/* pied et mentions */
+.footgrid{ justify-content:center; text-align:center; }
+.foot .tiny, .legal .tiny{ margin-inline:auto; max-width:78ch; }
+.sig{ text-align:center; }
+
+/* navigation : la marque se centre en dessous des liens sur grand ecran */
+.navlinks{ justify-content:center; }
+
+
+/* ============================================================================
+   14 · LISIBILITE DU TEXTE
+   Les gris sourds sont sortis. Le corps de texte est quasi blanc, et les
+   libelles techniques — legendes, unites, en-tetes de colonne — gardent juste
+   assez de retrait pour ne pas concurrencer le corps. Contraste mesure sur le
+   fond #07080C : 18,4:1 pour le corps, 12,1:1 pour les libelles, tres au-dessus
+   du 4,5:1 exige par la WCAG en AA.
+   ========================================================================== */
+.lead, .body, .small,
+.card p, .tile p, .info p,
+.tbl tbody td, .tbl tbody th{ color:#f2f4f8; }
+
+.tiny, .fig span, .uni-tag, .stage-hint,
+.chips li, .door .ds, .shot figcaption,
+.tbl thead th, .band-row i, .sig,
+.brand-txt span, .rail b, .rail span{ color:#d3d9e4; }
+
+.navlinks a{ color:#dfe3ec; }
+.tile strong, .info a{ color:#ffffff; }
+.hero .kicker{ color:#eef1f6; }
+.legal .tiny{ color:#dde2ec; }
+
+
+/* ============================================================================
+   15 · LES TROIS PORTES ET LES RUBANS
+   Les portes etaient trois bandes collees bord a bord : sans respiration entre
+   elles, l'oeil lisait un tableau, pas trois choix. Elles deviennent trois
+   cartes autonomes, chacune avec sa lumiere d'univers.
+   ========================================================================== */
+.doorstrip{ padding-top:clamp(8px,2vh,26px); }
+.doors{
+  display:grid; gap:14px; grid-template-columns:minmax(0,1fr);
+  background:none; border:0; margin-top:0;
+}
+@media (min-width:880px){ .doors{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+
+.door{
+  position:relative; overflow:hidden; isolation:isolate;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  padding:34px 24px 26px; border-radius:24px; text-decoration:none;
+  border:1px solid var(--line-soft);
+  background:linear-gradient(168deg, rgba(26,29,41,.86), rgba(9,10,15,.74));
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  transition:transform .55s var(--ease), border-color .5s ease, background .5s ease;
+}
+/* la lumiere de l'univers entre par le haut de la carte */
+.door::before{
+  content:''; position:absolute; z-index:-1; left:50%; top:-92px;
+  width:280px; height:200px; transform:translateX(-50%);
+  background:radial-gradient(circle, var(--dc), transparent 66%);
+  opacity:.14; transition:opacity .55s ease;
+}
+.door::after{ display:none; }
+.door:hover, .door:focus-visible{ transform:translateY(-4px); border-color:var(--dc); }
+.door:hover::before, .door:focus-visible::before{ opacity:.34; }
+
+.door-ic{
+  width:56px; height:56px; display:grid; place-items:center; border-radius:17px;
+  border:1px solid var(--line); color:var(--dc); margin-bottom:22px;
+  background:rgba(255,255,255,.025);
+  transition:border-color .5s ease, background .5s ease;
+}
+.door-ic svg{ width:26px; height:26px; }
+.door:hover .door-ic{ border-color:var(--dc); background:rgba(255,255,255,.05); }
+
+.door .no{ font-family:var(--mono); font-size:10.5px; letter-spacing:.3em; color:var(--dc); }
+.door .nm{ margin:11px 0 8px; }
+.door .ds{ max-width:26ch; }
+
+.door .go{
+  position:static; display:inline-flex; align-items:center; gap:9px;
+  margin:24px auto 0; padding:11px 19px; border-radius:999px;
+  border:1px solid var(--line); background:transparent;
+  font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--dc); opacity:1; transform:none;
+  transition:background-color .4s ease, color .4s ease, border-color .4s ease;
+}
+.door .go svg{ width:13px; height:13px; transition:transform .45s var(--ease); }
+.door:hover .go{ background:var(--dc); color:#07080c; border-color:var(--dc); opacity:1; transform:none; }
+.door:hover .go svg{ transform:translateX(4px); }
+
+/* --- rubans croises ------------------------------------------------------ */
+.ribbons{
+  position:relative; overflow:hidden;
+  height:clamp(116px, 15vw, 166px);
+  margin:clamp(10px,2vh,28px) 0 clamp(18px,3.2vh,46px);
+}
+.ribbons--solo{ height:clamp(60px, 8vw, 84px); margin-top:clamp(14px,2.6vh,36px); }
+/* la section qui precede rend une partie de sa garde basse : additionnee a la
+   marge du bloc, elle creait un trou de plus de 300 px */
+.sect:has(+ .ribbons){ padding-bottom:clamp(40px,6.5vh,84px); }
+.ribbon{
+  position:absolute; left:-12%; right:-12%; overflow:hidden;
+  padding:11px 0; transform-origin:50% 50%;
+}
+.ribbon--a{ top:12%; transform:rotate(-3.4deg); background:var(--u1-accent); }
+.ribbon--b{ top:49%; transform:rotate(3deg);
+  background:rgba(9,10,15,.72); backdrop-filter:blur(8px);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.ribbon--c{ top:14%; transform:rotate(-1.6deg);
+  background:rgba(9,10,15,.62); backdrop-filter:blur(8px);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.rib-row{ display:flex; width:max-content; will-change:transform; }
+.rib-row i{
+  font-family:var(--disp); font-style:normal; font-weight:800;
+  font-size:clamp(13px, 1.9vw, 21px); text-transform:uppercase;
+  letter-spacing:-.008em; padding:0 18px; white-space:nowrap; line-height:1.15;
+}
+.ribbon--a .rib-row i{ color:#0a0206; }
+.ribbon--a .rib-row i b{ color:#ffffff; font-weight:inherit; }
+.ribbon--b .rib-row i, .ribbon--c .rib-row i{ color:#eef1f6; }
+.ribbon--b .rib-row i b{ color:var(--u2-accent); font-weight:inherit; }
+.ribbon--c .rib-row i b{ color:var(--u1-accent); font-weight:inherit; }
+
+@media (prefers-reduced-motion: reduce){
+  /* Les banderoles ne sont PAS remises a zero ici : leur deplacement est pilote
+     par le defilement, donc c'est de la manipulation directe, pas une animation
+     autonome. Les figer rendait la page morte des que le telephone passait en
+     economie de batterie — Android active ce reglage tout seul dans ce mode. */
+  .door:hover{ transform:none; }
+}
+
+
+/* ============================================================================
+   16 · AFFINEMENT — boutons et conteneurs
+   Les boutons portaient 16 px de garde verticale pour 11,5 px de texte : plus
+   de bourrage que de contenu, ce qui les faisait lire comme des pavons. On
+   descend a 12 px et on resserre les approches. Et tout ce qui restait pose a
+   nu — chiffres, coordonnees, pied de page — passe dans le meme conteneur que
+   les trois portes, pour qu'il n'y ait qu'un seul objet de mise en page sur
+   tout le site.
+   ========================================================================== */
+
+/* --- boutons : plus fins, moins bavards ---------------------------------- */
+.btn{
+  padding:12px 22px; font-size:10.5px; letter-spacing:.16em; gap:10px;
+  font-weight:500;
+}
+.btn svg{ width:12px; height:12px; }
+.btn--solid{ font-weight:600; }
+.btnrow{ gap:10px; margin-top:28px; }
+.mcta{ padding:13px; font-size:10.5px; letter-spacing:.16em; }
+.door .go{ padding:9px 17px; font-size:9.5px; letter-spacing:.18em; margin-top:22px; }
+.door .go svg{ width:12px; height:12px; }
+.chips li{ padding:7px 14px; font-size:10.5px; }
+.navcta{ padding:10px 17px; font-size:10.5px; }
+
+/* --- un seul objet de mise en page : le conteneur ------------------------ */
+.panel, .figs, .infos, .footgrid, .legal, .data{
+  border:1px solid var(--line-soft);
+  border-radius:24px;
+  background:linear-gradient(168deg, rgba(26,29,41,.62), rgba(9,10,15,.52));
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+}
+
+.figs, .infos{ overflow:hidden; border-top:1px solid var(--line-soft); }
+.figs .fig:last-child, .infos .info:last-child{ border-bottom:0; }
+@media (max-width:639px){
+  .figs .fig, .infos .info{ border-bottom:1px solid var(--line-soft); }
+}
+.fig{ padding:30px 22px; }
+.info{ padding:30px 22px; }
+
+.data{ padding:26px 24px; }
+.data + .data{ margin-top:12px; }
+
+.footgrid{
+  padding:34px 28px; gap:22px 40px;
+  flex-direction:column; align-items:center;
+}
+.legal{ padding:24px 26px; margin-top:14px; border-style:solid; }
+
+/* le pied respire au lieu de flotter */
+.foot{ padding:clamp(40px,7vh,80px) 0 34px; }
+.foot .disp{ margin-bottom:14px; }
+
+
+/* ============================================================================
+   17 · CARTES MEDIA — profondeur et matiere
+   Trois boites vides de 600 px de haut pour trois lignes de texte ne se lisent
+   pas comme un choix, mais comme un formulaire. Chaque porte porte desormais
+   son image, et la profondeur vient de trois couches d'ombre superposees :
+   un liseré de lumiere interieur en haut (la tranche eclairee), une ombre de
+   contact courte, et une ombre portee longue et tres diffuse. C'est cet ecart
+   d'echelle entre les trois qui fait qu'un objet a l'air pose sur la page au
+   lieu d'y etre colle.
+   ========================================================================== */
+.doors{ gap:16px; }
+
+.door{
+  position:relative; overflow:hidden; isolation:isolate;
+  display:flex; flex-direction:column; align-items:stretch;
+  padding:0; border-radius:26px; text-decoration:none;
+  border:1px solid var(--line-soft);
+  background:linear-gradient(178deg, #12151f 0%, #0a0c12 62%);
+  backdrop-filter:none;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    0 2px 5px rgba(0,0,0,.55),
+    0 26px 54px -24px rgba(0,0,0,.96);
+  transition:transform .6s var(--ease), border-color .5s ease, box-shadow .6s var(--ease);
+  will-change:transform;
+}
+.door::before{ display:none; }
+.door:hover, .door:focus-visible{
+  transform:translateY(-6px);
+  border-color:var(--dc);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 2px 8px rgba(0,0,0,.6),
+    0 38px 78px -28px rgba(0,0,0,1);
+}
+
+/* --- le media ------------------------------------------------------------ */
+.door-media{
+  position:relative; display:block; overflow:hidden;
+  aspect-ratio:16/10; background:#080a10;
+}
+.door-media img, .door-media svg{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transform:scale(1.05); transition:transform 1.2s var(--ease);
+  will-change:transform;
+}
+.door-media--art{ background:#0a1420; }
+.door-media--art svg{ object-fit:contain; padding:14px; }
+.door:hover .door-media img, .door:hover .door-media svg{ transform:scale(1.12); }
+.door-veil{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 0%, transparent 30%, rgba(7,8,12,.30) 100%),
+    linear-gradient(180deg, rgba(7,8,12,.10) 0%, rgba(7,8,12,.45) 52%, #0e111a 100%);
+}
+
+/* --- la pastille d'univers, a cheval sur l'image ------------------------- */
+.door-ic{
+  position:relative; z-index:2; margin:-30px auto 0;
+  width:58px; height:58px; border-radius:18px; display:grid; place-items:center;
+  color:var(--dc); background:rgba(14,17,26,.92);
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 14px 26px -10px rgba(0,0,0,.95);
+  transition:border-color .5s ease, transform .6s var(--ease), box-shadow .5s ease;
+}
+.door-ic svg{ width:26px; height:26px; }
+.door:hover .door-ic{
+  border-color:var(--dc); transform:translateY(-4px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 18px 34px -12px rgba(0,0,0,1);
+}
+
+/* --- le corps ------------------------------------------------------------ */
+.door-body{ padding:16px 24px 28px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.door .no{ font-family:var(--mono); font-size:10px; letter-spacing:.3em; color:var(--dc); }
+.door .nm{ margin:10px 0 9px; font-size:clamp(21px,2.2vw,27px); }
+.door .ds{ max-width:34ch; font-family:var(--sans); font-size:14.5px; line-height:1.62; letter-spacing:0; }
+.door .go{ margin-top:20px; }
+
+/* --- le reflet qui traverse au survol ------------------------------------ */
+.door-sheen{
+  position:absolute; inset:-20%; z-index:3; pointer-events:none;
+  background:linear-gradient(112deg, transparent 40%, rgba(255,255,255,.075) 48%, transparent 57%);
+  transform:translate3d(-130%,0,0);
+}
+.door:hover .door-sheen{ transform:translate3d(130%,0,0); transition:transform 1.15s var(--ease); }
+
+/* --- la meme profondeur sur tous les autres conteneurs ------------------- */
+.panel, .figs, .infos, .footgrid, .legal, .data, .tile{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.05),
+    0 2px 5px rgba(0,0,0,.4),
+    0 20px 44px -26px rgba(0,0,0,.9);
+}
+.tile{ border-radius:22px; }
+
+@media (prefers-reduced-motion: reduce){
+  .door:hover{ transform:none; }
+  .door-sheen{ display:none; }
+  .door-media img, .door-media svg{ transform:none; }
+}
+
+
+/* ============================================================================
+   18 · L'ILOT DE NAVIGATION ET LE BOUTON
+   Une barre collee au bord haut appartient au navigateur ; une barre qui flotte
+   avec de l'air autour appartient au site. On decolle donc de 14 px, on borne
+   la largeur et on arrondit les deux cotes : la nav devient un objet pose sur
+   la page, coherent avec les cartes et les conteneurs.
+   ========================================================================== */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; justify-content:center;
+  padding:14px clamp(12px, 3vw, 26px);
+  background:none; border:0; backdrop-filter:none; -webkit-backdrop-filter:none;
+  transition:padding .5s var(--ease);
+  pointer-events:none;
+}
+.nav.stuck{ padding:10px clamp(12px, 3vw, 26px); background:none; border:0; }
+
+.nav-in{
+  pointer-events:auto;
+  width:100%; max-width:1160px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:8px 8px 8px 16px;
+  border-radius:999px;
+  background:rgba(13,15,22,.66);
+  backdrop-filter:blur(26px) saturate(165%);
+  -webkit-backdrop-filter:blur(26px) saturate(165%);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    0 2px 6px rgba(0,0,0,.45),
+    0 22px 46px -24px rgba(0,0,0,.96);
+  transition:background-color .5s ease, box-shadow .5s ease, border-color .5s ease, padding .5s var(--ease);
+}
+.nav.stuck .nav-in{
+  background:rgba(10,12,18,.86);
+  border-color:rgba(255,255,255,.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    0 2px 8px rgba(0,0,0,.5),
+    0 26px 56px -26px rgba(0,0,0,1);
+}
+
+.brand{ gap:11px; flex:0 0 auto; }
+.brand-mark{
+  width:34px; height:34px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 6px 16px -6px rgba(255,23,68,.8);
+}
+.brand-mark i:nth-child(1){ top:9px; left:9px }
+.brand-mark i:nth-child(2){ top:8px; left:19px }
+.brand-mark i:nth-child(3){ top:17px; left:14px }
+.brand-txt b{ font-size:17px; }
+.brand-txt span{ font-size:8.5px; letter-spacing:.2em; margin-top:2px; }
+
+/* liens en pastilles */
+.navlinks{ gap:4px; }
+.navlinks a{
+  padding:9px 14px; border-radius:999px; color:var(--bone-500);
+  transition:color .35s ease, background-color .35s ease;
+}
+.navlinks a::after{ display:none; }
+.navlinks a:hover{ color:#fff; background:rgba(255,255,255,.07); }
+.navlinks a.on{ color:#fff; background:rgba(255,255,255,.10); }
+
+/* ---------------------------------------------------------------------------
+   Le bouton plein. Un aplat de couleur est plat par definition : le relief vient
+   d'un degrade de lumiere par-dessus l'accent (clair en haut, sombre en bas),
+   d'un liseré interieur qui simule la tranche eclairee, et d'une lueur portee
+   dans la couleur du bouton lui-meme. Le degrade est en blanc et noir semi-
+   transparents, donc il fonctionne sur les trois accents du site sans etre
+   reecrit.
+   ------------------------------------------------------------------------- */
+.btn--solid{
+  position:relative; overflow:hidden; isolation:isolate;
+  color:#fff;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 46%, rgba(0,0,0,.10) 100%),
+    var(--u-accent);
+  border:1px solid rgba(255,255,255,.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -1px 0 rgba(0,0,0,.28),
+    0 1px 2px rgba(0,0,0,.45),
+    0 14px 34px -12px var(--u-accent);
+  transition:transform .45s var(--ease), box-shadow .45s ease, filter .35s ease;
+}
+.btn--solid::after{
+  content:''; position:absolute; inset:-30%; z-index:-1;
+  background:linear-gradient(112deg, transparent 42%, rgba(255,255,255,.30) 50%, transparent 58%);
+  transform:translate3d(-140%,0,0);
+}
+.btn--solid:hover{
+  transform:translateY(-2px); filter:saturate(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 rgba(0,0,0,.3),
+    0 1px 3px rgba(0,0,0,.5),
+    0 22px 50px -12px var(--u-accent);
+}
+.btn--solid:hover::after{ transform:translate3d(140%,0,0); transition:transform 1s var(--ease); }
+.btn--solid:active{ transform:translateY(0); }
+
+.btn--nav{ padding:12px 20px; font-size:10.5px; letter-spacing:.15em; flex:0 0 auto; }
+.mcta{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.03) 44%, rgba(0,0,0,.20) 100%),
+    var(--now-accent);
+  color:#fff; border:1px solid rgba(255,255,255,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 14px 40px -12px rgba(0,0,0,.85);
+}
+
+@media (max-width:1040px){ .nav-in{ padding:8px 8px 8px 14px; } }
+@media (max-width:420px){
+  .nav{ padding:10px 10px; }
+  .brand-txt b{ font-size:15px; }
+  .btn--nav{ padding:11px 15px; font-size:9.5px; letter-spacing:.12em; }
+  .btn--nav svg{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){ .btn--solid::after{ display:none; } }
+
+
+/* ============================================================================
+   19 · LES TROIS PORTES SUR UNE SEULE LIGNE
+   Trois colonnes a toutes les largeurs. A 390 px cela fait 108 px par carte :
+   on ne retire donc pas seulement de la place, on change ce que la carte
+   montre. L'image passe au carre, la pastille et le titre se resserrent, la
+   ligne de description sort, et le bouton devient une pastille a fleche. Ce qui
+   reste — image, numero, nom, fleche — suffit a choisir. Empiler la meme carte
+   en plus petit aurait donne trois vignettes illisibles.
+   ========================================================================== */
+.doors{
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:clamp(7px, 1.4vw, 18px);
+  max-width:1080px; margin-inline:auto;
+}
+@media (min-width:880px){ .doors{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+
+.door{ border-radius:clamp(13px, 2vw, 24px); }
+.door-media{ aspect-ratio:16/10; }
+.door-body{ padding:14px clamp(9px, 1.4vw, 22px) clamp(16px, 2vw, 26px); }
+.door .ds{ max-width:30ch; }
+
+/* --- ecrans moyens ------------------------------------------------------- */
+@media (max-width:879px){
+  .door-media{ aspect-ratio:4/3; }
+  .door-ic{ width:44px; height:44px; border-radius:14px; margin-top:-22px; }
+  .door-ic svg{ width:20px; height:20px; }
+  .door .no{ font-size:9px; letter-spacing:.22em; }
+  .door .nm{ font-size:clamp(14px, 2.6vw, 20px); margin:8px 0 6px; }
+  .door .ds{ font-size:12px; line-height:1.5; }
+  .door .go{ margin-top:13px; padding:8px 13px; font-size:8.5px; letter-spacing:.12em; }
+  .door .go svg{ width:11px; height:11px; }
+}
+
+/* --- telephones : la carte change de contenu, pas seulement de taille ----- */
+@media (max-width:559px){
+  .door-media{ aspect-ratio:1/1; }
+  .door-ic{ width:34px; height:34px; border-radius:11px; margin-top:-17px; }
+  .door-ic svg{ width:16px; height:16px; }
+  .door-body{ padding:10px 6px 14px; }
+  .door .no{ font-size:8px; letter-spacing:.18em; }
+  .door .nm{ font-size:13px; margin:7px 0 0; letter-spacing:-.02em; line-height:1.05; }
+  .door .ds{ display:none; }
+  .door .go{
+    margin-top:11px; width:32px; height:32px; padding:0; border-radius:50%;
+    font-size:0; letter-spacing:0; justify-content:center;
+  }
+  .door .go svg{ width:12px; height:12px; }
+}
+
+
+/* ============================================================================
+   20 · LE BLOC HERO
+   Le sur-titre en capitales espacees se cassait sur deux lignes et ses deux
+   filets flottaient dans le vide. Il devient une pastille de verre : un objet
+   fini, qui ne peut pas se casser. Sous le chapeau, trois chiffres separes par
+   des filets verticaux donnent la mesure du lieu avant meme de defiler, et deux
+   actions ferment le bloc — une pour reserver, une pour lire.
+   ========================================================================== */
+.hero-badge{
+  display:inline-flex; align-items:center; gap:9px; margin:0 auto 22px;
+  padding:8px 16px 8px 12px; border-radius:999px;
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.22em; text-transform:uppercase;
+  color:#eef1f6; white-space:nowrap;
+  background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 26px -14px rgba(0,0,0,.9);
+}
+.hero-badge i{
+  width:6px; height:6px; border-radius:50%; flex:0 0 auto;
+  background:var(--u1-accent);
+  box-shadow:0 0 0 3px rgba(255,23,68,.20), 0 0 12px var(--u1-accent);
+}
+.hero h1{ margin:0 0 22px; }
+
+.hero-stats{
+  display:flex; justify-content:center; flex-wrap:wrap;
+  list-style:none; margin:28px auto 0; padding:0;
+}
+.hero-stats li{ position:relative; padding:0 clamp(15px, 2.6vw, 30px); }
+.hero-stats li + li::before{
+  content:''; position:absolute; left:0; top:12%; bottom:12%; width:1px;
+  background:linear-gradient(transparent, var(--line), transparent);
+}
+.hero-stats b{
+  display:block; font-family:var(--disp); font-weight:800;
+  font-size:clamp(23px, 3.4vw, 36px); line-height:1; letter-spacing:-.035em; color:#fff;
+}
+.hero-stats span{
+  display:block; margin-top:7px; font-family:var(--mono); font-size:8.5px;
+  letter-spacing:.2em; text-transform:uppercase; color:#c6cddb;
+}
+.hero .btnrow{ margin-top:30px; }
+@media (max-width:400px){
+  .hero-badge{ font-size:8.5px; letter-spacing:.16em; padding:7px 13px 7px 10px; }
+  .hero-stats li{ padding:0 12px; }
+}
+
+
+/* ============================================================================
+   21 · LES TROIS PORTES, VERSION EDITORIALE
+   La pastille d'icone flottante et la fleche dans un rond faisaient application
+   pour enfants : deux objets decoratifs qui ne portaient aucune information et
+   qui creaient du vide autour d'eux. L'image devient la carte entiere, le texte
+   se pose dessus sur un fondu, et le seul element ajoute est un filet d'accent
+   au pied — il grandit au survol. Rien qui ne serve.
+   ========================================================================== */
+.door{
+  position:relative; display:block; aspect-ratio:4/5; overflow:hidden;
+  border-radius:clamp(14px, 1.7vw, 22px);
+  border:1px solid rgba(255,255,255,.07);
+  background:#0a0c12;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    0 2px 6px rgba(0,0,0,.55),
+    0 26px 54px -26px rgba(0,0,0,.96);
+}
+@media (min-width:880px){ .door{ aspect-ratio:5/6; } }
+.door-ic{ display:none; }
+
+.door-media{ position:absolute; inset:0; aspect-ratio:auto; }
+.door-media img, .door-media svg{ width:100%; height:100%; object-fit:cover; }
+.door-media--art{ background:#0a1420; }
+.door-media--art svg{ object-fit:contain; padding:8% 6% 34%; }
+.door-veil{
+  position:absolute; inset:0;
+  background:linear-gradient(180deg,
+    rgba(7,8,12,.05) 0%, rgba(7,8,12,.18) 34%,
+    rgba(7,8,12,.78) 66%, rgba(7,8,12,.96) 100%);
+  transition:opacity .6s ease;
+}
+.door:hover .door-veil{ opacity:.88; }
+
+.door-body{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:0 clamp(8px,1.2vw,20px) clamp(14px,1.8vw,24px);
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  transform:translate3d(0,0,0); transition:transform .6s var(--ease);
+}
+.door:hover .door-body{ transform:translate3d(0,-6px,0); }
+.door .no{
+  font-family:var(--mono); font-size:clamp(8px,.85vw,10px); letter-spacing:.28em;
+  color:var(--dc); margin-bottom:7px;
+}
+.door .nm{
+  display:block; margin:0; font-size:clamp(13px,1.65vw,25px);
+  line-height:1.02; letter-spacing:-.03em; color:#fff;
+  text-shadow:0 2px 18px rgba(0,0,0,.7);
+}
+.door .ds{
+  display:block; margin-top:7px; max-width:22ch;
+  font-family:var(--mono); font-size:clamp(7.5px,.8vw,10.5px);
+  letter-spacing:.08em; line-height:1.5; color:#cbd2df;
+}
+
+.door-bar{
+  position:absolute; left:0; right:0; bottom:0; height:2px; z-index:3;
+  background:var(--dc); transform:scaleX(0); transform-origin:50% 50%;
+  transition:transform .6s var(--ease);
+  box-shadow:0 0 16px var(--dc);
+}
+.door:hover .door-bar, .door:focus-visible .door-bar{ transform:scaleX(1); }
+
+@media (max-width:559px){
+  .door .ds{ display:block; letter-spacing:.04em; }
+  .door-body{ padding-bottom:12px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .door:hover .door-body{ transform:none; }
+}
+
+/* ============================================================================
+   22 · PIED DE PAGE
+   ========================================================================== */
+.foot{ border-top:1px solid var(--line-soft); padding:clamp(48px,8vh,96px) 0 28px; }
+.footgrid{
+  display:grid; gap:clamp(26px,3vw,44px);
+  grid-template-columns:minmax(0,1fr);
+  text-align:center; align-items:start;
+  padding:clamp(28px,4vw,44px);
+}
+@media (min-width:760px){ .footgrid{ grid-template-columns:1.3fr repeat(3, minmax(0,1fr)); text-align:left; } }
+.foot-brand p{ margin:0; }
+.foot-addr{ font-family:var(--mono); font-size:11.5px; line-height:1.9; color:#c9d0dd; }
+.foot-col h4{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--u1-accent); margin:0 0 16px; font-weight:500;
+}
+.foot-col{ display:flex; flex-direction:column; gap:11px; align-items:center; }
+@media (min-width:760px){ .foot-col{ align-items:flex-start; } .foot-brand{ align-items:flex-start; } }
+.foot-col a{
+  font-size:14px; color:#e6eaf2; text-decoration:none; line-height:1.4;
+  transition:color .3s ease;
+}
+.foot-col a span{ font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:#9aa3b4; }
+.foot-col a:hover{ color:var(--u1-accent); }
+.foot-bar{
+  margin-top:clamp(24px,3vh,40px); padding-top:22px; border-top:1px solid var(--line-soft);
+  display:flex; flex-wrap:wrap; gap:10px 26px; justify-content:space-between; align-items:center;
+}
+.foot-bar p{ margin:0; font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:#a9b1c1; }
+.foot-bar .sig{ text-transform:uppercase; letter-spacing:.16em; color:#7f8899; margin:0; }
+@media (max-width:759px){ .foot-bar{ justify-content:center; text-align:center; } }
+
+
+/* ============================================================================
+   23 · PAS DE DEMI-LIGNE, ET UN HERO QUI TIENT DANS TOUTES LES HAUTEURS
+   `text-wrap: balance` repartit les lignes d'un bloc court pour qu'aucune ne
+   reste orpheline — c'est le navigateur qui fait la cesure, pas des retours a
+   la ligne ecrits en dur qui casseraient a la premiere autre largeur. Sur les
+   paragraphes longs, `pretty` fait le meme travail sur la derniere ligne seule.
+   ========================================================================== */
+h1, h2, h3, h4,
+.lead, .stage-cap, .hero-badge, .kicker,
+.door .ds, .fig span, .info h4, .tile h3, .card h3,
+.data h4, .tbl caption, .foot-col h4, .uni-tag, .stage-hint{
+  text-wrap:balance;
+}
+p, .body, .small, .tiny, .info p, .tile p, .card p, .foot-addr, .foot-bar p{
+  text-wrap:pretty;
+}
+.lead, .body, .door .ds, .tile p{ hyphens:none; }
+
+/* --- le titre du hero passe au second rang : le mot 3D est le titre -------- */
+.hero h1{ font-size:clamp(18px, 3.5vw, 36px); margin:0 0 16px; }
+.hero .lead{ max-width:50ch; font-size:clamp(14px, 1.55vw, 17px); line-height:1.62; }
+
+/* --- fenetres courtes : c'est la hauteur qui manque, pas la largeur -------- */
+@media (max-height:780px){
+  .hero-badge{ margin-bottom:14px; font-size:9px; padding:6px 13px 6px 10px; }
+  .hero h1{ margin-bottom:12px; }
+  .hero .lead{ font-size:13.5px; line-height:1.55; }
+  .hero-stats{ margin-top:16px; }
+  .hero-stats b{ font-size:22px; }
+  .hero-stats span{ margin-top:5px; font-size:8px; }
+  .hero .btnrow{ margin-top:18px; gap:8px; }
+  .hero-in{ padding-bottom:20px; }
+}
+@media (max-height:620px){
+  .hero-badge{ margin-bottom:10px; }
+  .hero h1{ font-size:clamp(16px,3.2vw,26px); margin-bottom:9px; }
+  .hero .lead{ font-size:12.5px; line-height:1.5; max-width:60ch; }
+  .hero-stats{ margin-top:12px; }
+  .hero-stats b{ font-size:19px; }
+  .hero .btnrow{ margin-top:13px; }
+  .hero .btn{ padding:10px 17px; font-size:9.5px; }
+  .hero-in{ padding-bottom:15px; }
+}
+@media (max-height:480px){
+  .hero .lead{ display:none; }
+  .hero-stats{ margin-top:8px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto }
+  .m-line > span,.m-up,.m-img,.m-img img,.m-rule{ transition:none !important; transform:none !important; opacity:1 !important; clip-path:none !important; }
+  .hero-bg img{ animation:none; transform:scale(1.02) }
+  #grain{ animation:none }
+  .btn:hover,.tile:hover{ transform:none }
+}
+
+/* ============================================================================
+   24 · SITE MULTI-PAGES — menu, en-tetes de page, integrations
+   ========================================================================== */
+
+/* --- le menu deroulant, sept entrees ne tiennent pas dans un ilot --------- */
+.navburger{
+  display:none; width:40px; height:40px; flex:0 0 auto; margin-left:2px;
+  align-items:center; justify-content:center; flex-direction:column; gap:5px;
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+  border-radius:999px; cursor:pointer; padding:0;
+  transition:background-color .3s ease, border-color .3s ease;
+}
+.navburger i{ display:block; width:15px; height:1.5px; background:#eef1f6; border-radius:2px; transition:transform .45s var(--ease), opacity .3s ease; }
+.navburger[aria-expanded="true"] i:nth-child(1){ transform:translateY(3.2px) rotate(45deg); }
+.navburger[aria-expanded="true"] i:nth-child(2){ transform:translateY(-3.2px) rotate(-45deg); }
+.navburger:hover{ background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.2); }
+@media (max-width:1180px){ .navlinks{ display:none } .navburger{ display:flex } }
+
+.drawer{
+  position:fixed; inset:0; z-index:65; display:grid; place-items:center;
+  background:rgba(6,7,11,.86);
+  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+  opacity:0; transition:opacity .4s ease;
+}
+.drawer.on{ opacity:1; }
+.drawer-in{ text-align:center; padding:0 var(--gut); width:100%; max-width:520px; }
+.drawer-t{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--u1-accent); margin:0 0 22px;
+}
+.drawer-in > a{
+  display:block; font-family:var(--disp); font-weight:800; text-transform:uppercase;
+  font-size:clamp(24px,7vw,40px); letter-spacing:-.03em; line-height:1.18;
+  color:#fff; text-decoration:none; padding:6px 0;
+  opacity:0; transform:translateY(14px);
+  transition:opacity .5s var(--ease), transform .5s var(--ease), color .3s ease;
+}
+.drawer.on .drawer-in > a{ opacity:1; transform:none; }
+.drawer-in > a:nth-child(2){ transition-delay:.05s } .drawer-in > a:nth-child(3){ transition-delay:.10s }
+.drawer-in > a:nth-child(4){ transition-delay:.15s } .drawer-in > a:nth-child(5){ transition-delay:.20s }
+.drawer-in > a:nth-child(6){ transition-delay:.25s } .drawer-in > a:nth-child(7){ transition-delay:.30s }
+.drawer-in > a:nth-child(8){ transition-delay:.35s }
+.drawer-in > a:hover, .drawer-in > a.on{ color:var(--u1-accent); }
+.drawer-cta{ display:inline-flex !important; margin-top:26px; font-family:var(--mono) !important; font-size:11px !important; letter-spacing:.18em !important; text-transform:uppercase; }
+.drawer-tel{ margin:22px 0 0; font-family:var(--mono); font-size:11px; line-height:2; color:#c6cddb; }
+.drawer-tel a{ color:#fff; text-decoration:none; border-bottom:1px solid var(--line); }
+body.locked{ overflow:hidden; }
+
+/* --- en-tete des pages sans plateau 3D ----------------------------------- */
+.pagehead{
+  position:relative; padding:clamp(120px,17vh,190px) 0 clamp(34px,6vh,72px);
+  text-align:center;
+}
+.pagehead .lead{ margin-inline:auto; }
+
+/* --- integrations tierces ------------------------------------------------ */
+.embed{
+  position:relative; overflow:hidden; border-radius:18px;
+  border:1px solid var(--line-soft); background:#0d0f15;
+  aspect-ratio:3/4; margin-bottom:18px;
+}
+@media (min-width:760px){ .embed{ aspect-ratio:16/10 } }
+.embed--map{ aspect-ratio:4/3; }
+@media (min-width:760px){ .embed--map{ aspect-ratio:21/9 } }
+.embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+
+/* quatre portes sur une ligne : la carte descend a 84 px en 390 px de large,
+   on resserre encore le corps et on passe l'image au carre plus tot */
+@media (max-width:700px){
+  .door-media{ aspect-ratio:1/1; }
+  .door .nm{ font-size:clamp(11px,2.9vw,15px); }
+  .door .ds{ font-size:clamp(7px,1.9vw,9.5px); }
+  .door-body{ padding:8px 4px 12px; }
+  .door .no{ font-size:7.5px; letter-spacing:.14em; }
+}
+
+/* ============================================================================
+   25 · SURFACES — profondeur et elevation
+   Nos conteneurs etaient plus SOMBRES que la page : ils s'y enfoncaient au lieu
+   d'en sortir. Une surface posee sur un fond sombre doit etre plus CLAIRE que
+   lui — c'est la regle de toute interface a elevation. On ajoute trois couches :
+   la teinte de surface, un liseré de lumiere sur l'arete haute, et une lueur
+   diffuse en haut a gauche qui simule une source unique au-dessus de l'ecran.
+   ========================================================================== */
+:root{
+  --surf-1:#15171d;
+  --surf-2:#1a1d25;
+  --surf-line:rgba(255,255,255,.075);
+  --surf-line-hi:rgba(255,255,255,.14);
+  --elev:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    0 1px 2px rgba(0,0,0,.45),
+    0 22px 44px -26px rgba(0,0,0,.92);
+  --elev-hi:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 1px 3px rgba(0,0,0,.5),
+    0 34px 66px -28px rgba(0,0,0,1);
+}
+
+.panel, .figs, .infos, .footgrid, .legal, .data, .tile, .door, .embed{
+  position:relative; isolation:isolate;
+  background:linear-gradient(180deg, var(--surf-2) 0%, var(--surf-1) 62%, #111319 100%);
+  border:1px solid var(--surf-line);
+  border-radius:26px;
+  box-shadow:var(--elev);
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+/* la source de lumiere unique, en haut a gauche */
+.panel::after, .figs::after, .infos::after, .footgrid::after,
+.data::after, .tile::after, .embed::after{
+  content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:radial-gradient(120% 90% at 12% -10%, rgba(255,255,255,.055), transparent 58%);
+  pointer-events:none;
+}
+.tile{ border-radius:22px; }
+.data + .data{ margin-top:14px; }
+
+.tile:hover{ border-color:var(--surf-line-hi); box-shadow:var(--elev-hi); transform:translateY(-3px); }
+
+/* les cellules internes des grilles restent transparentes : c'est le conteneur
+   qui porte l'elevation, pas chacune de ses cases */
+.figs .fig, .infos .info{ background:none; box-shadow:none; }
+
+/* ============================================================================
+   26 · LES ACCENTS DES CAPITALES
+   `overflow:hidden` sur le masque de ligne coupait les diacritiques : avec un
+   interlignage de 0,9 l'accent du A sort de la boite et se faisait raser. On
+   passe a `clip` avec une marge de debordement — le masque continue de masquer
+   le mouvement, mais il laisse respirer l'accent.
+   ========================================================================== */
+.m-line{
+  overflow:hidden;
+  overflow:clip;
+  overflow-clip-margin:0.26em;
+}
+
+/* ============================================================================
+   27 · LES PORTES — une action visible
+   La carte entiere est un lien, mais rien ne le disait. On ajoute une mention
+   d'action : elle n'est pas un bouton imbrique — interdit dans un lien — mais
+   un libelle qui se comporte comme tel.
+   ========================================================================== */
+.door-go{
+  display:inline-flex; align-items:center; gap:7px; margin-top:12px;
+  font-family:var(--mono); font-size:clamp(7.5px,1.5vw,10px); letter-spacing:.16em;
+  text-transform:uppercase; color:var(--dc);
+  border:1px solid var(--surf-line); border-radius:999px;
+  padding:7px 12px; background:rgba(255,255,255,.03);
+  transition:background-color .4s ease, border-color .4s ease, color .4s ease;
+}
+.door-go svg{ width:11px; height:11px; transition:transform .45s var(--ease); }
+.door:hover .door-go{ background:var(--dc); color:#07080c; border-color:var(--dc); }
+.door:hover .door-go svg{ transform:translateX(3px); }
+@media (max-width:559px){ .door-go{ padding:6px 9px; letter-spacing:.1em; margin-top:9px; } }
+
+/* une image absente ne doit pas cracher son texte alternatif par-dessus la carte */
+.door-media img{ font-size:0; color:transparent; }
+
+/* de l'air entre un plateau et la section qui le suit */
+.stage + .sect{ padding-top:clamp(56px,9vh,120px); }
+
+/* ============================================================================
+   28 · LE PANNEAU DE MENU DOIT VRAIMENT DISPARAITRE
+   L'attribut `hidden` pose `display:none` — mais seulement depuis la feuille du
+   navigateur. Ma regle `.drawer{ display:grid }` l'ecrasait : le panneau restait
+   dans le flux, opacite zero, plein ecran, en z-index 65. Il interceptait donc
+   TOUS les clics de la page. Une regle d'attribut est plus specifique qu'une
+   regle de classe : c'est elle qui doit trancher.
+   ========================================================================== */
+.drawer[hidden]{ display:none !important; }
+.drawer{ pointer-events:none; }
+.drawer.on{ pointer-events:auto; }
+
+/* ============================================================================
+   29 · LES LEGENDES DE PLATEAU
+   Trois corrections. La ligne d'accroche etait en `display:flex`, ce qui ecrase
+   `text-align:center` : il lui faut son propre centrage, et un filet de chaque
+   cote plutot qu'un seul a droite. Les titres passent en blanc : sur un fond 3D
+   qui change de couleur a chaque plateau, un titre colore se noie dans le sujet.
+   Et une ombre portee douce les decolle du decor sans poser de bandeau.
+   ========================================================================== */
+.stage-in{ text-align:center; }
+
+.stage-cap, .stage-cap em{
+  color:#ffffff;
+  text-shadow:0 2px 18px rgba(0,0,0,.72), 0 1px 3px rgba(0,0,0,.6);
+}
+.stage-no{
+  display:block; text-align:center;
+  text-shadow:0 1px 10px rgba(0,0,0,.7);
+}
+
+.stage-hint{
+  display:flex; justify-content:center; align-items:center; gap:14px;
+  color:#dfe4ee; text-shadow:0 1px 10px rgba(0,0,0,.7);
+  margin-inline:auto;
+}
+.stage-hint::before{
+  content:''; width:clamp(20px,5vw,46px); height:1px; flex:0 0 auto;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.35));
+}
+.stage-hint::after{
+  width:clamp(20px,5vw,46px); height:1px; flex:0 0 auto;
+  background:linear-gradient(90deg, rgba(255,255,255,.35), transparent);
+}
+
+/* ============================================================================
+   30 · LA BARRE NE DOIT RIEN LAISSER DEPASSER
+   Le bouton menu sortait de l'ilot parce que la marque ne pouvait pas retrecir :
+   un enfant de flexbox refuse de passer sous sa largeur de contenu tant qu'on ne
+   lui donne pas `min-width:0`. La ligne « PARC DE L'ORANGERIE · STRASBOURG »
+   fait a elle seule 230 px avec son interlettrage — sur un telephone il ne
+   reste rien pour le reste. On la masque des qu'on n'a plus la place, on rend
+   la marque compressible, et le bouton menu devient une base fixe qui ne cede
+   jamais son carre.
+   ========================================================================== */
+.nav-in{ flex-wrap:nowrap; }
+.brand{ min-width:0; flex:1 1 auto; }
+.brand-txt{ min-width:0; }
+.brand-txt b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.btn--nav{ flex:0 0 auto; white-space:nowrap; }
+.navburger{ flex:0 0 40px; }
+
+@media (max-width:760px){
+  .brand-txt span{ display:none !important; }
+  .nav-in{ gap:10px; padding:7px 7px 7px 13px; }
+  .brand-mark{ flex:0 0 auto; }
+}
+@media (max-width:430px){
+  .nav{ padding:10px; }
+  .nav-in{ gap:8px; padding:6px 6px 6px 11px; }
+  .btn--nav{ padding:10px 13px; font-size:9px; letter-spacing:.1em; }
+  .navburger{ flex:0 0 36px; width:36px; height:36px; }
+  .brand-txt b{ font-size:14px; }
+}
+@media (max-width:360px){
+  .btn--nav{ padding:9px 11px; font-size:8.5px; letter-spacing:.06em; }
+}
+
+/* ============================================================================
+   31 · LES ACCROCHES DE PLATEAU, VRAIMENT CENTREES
+   Avec l'interlettrage de 0,3 em, « ETAGE SUPERIEUR — VUE SUR LES PISTES » fait
+   plus large que l'ecran : le bloc debordait et le centrage n'avait plus de
+   sens. On resserre la lettre sur petit ecran, on autorise le texte a passer
+   sur deux lignes, et les filets peuvent ceder de la place au lieu de pousser.
+   ========================================================================== */
+.stage-hint{
+  display:flex; justify-content:center; align-items:center;
+  flex-wrap:nowrap; text-align:center;
+  max-width:100%; padding-inline:4px;
+}
+.stage-hint::before, .stage-hint::after{ flex:0 1 auto; min-width:10px; }
+@media (max-width:620px){
+  .stage-hint{ font-size:9px; letter-spacing:.16em; gap:9px; margin-top:16px; }
+  .stage-hint::before, .stage-hint::after{ width:clamp(14px,4vw,30px); }
+}
+@media (max-width:400px){
+  .stage-hint{ font-size:8.5px; letter-spacing:.12em; gap:7px; }
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080c'/%3E%3Ccircle cx='16' cy='17' r='10' fill='%23FF1744'/%3E%3Ccircle cx='12.4' cy='13.4' r='1.8' fill='%2307080c'/%3E%3Ccircle cx='18.6' cy='12.6' r='1.8' fill='%2307080c'/%3E%3Ccircle cx='16' cy='18' r='1.8' fill='%2307080c'/%3E%3C/svg%3E">
+</head>
+<body class="uni--1">
+
+<div id="wash" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="plight" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<a class="mcta" id="mcta" href="https://cb.smartbowlcloud.com/self-checkin-online/shsktknz-bowling-de-lorangerie---badbowl/" target="_blank" rel="noopener">Réserver</a>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+  <a class="brand" href="index.html" aria-label="BadBowl, accueil">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-txt"><b>BadBowl</b><span>Parc de l'Orangerie · Strasbourg</span></span>
+  </a>
+  <div class="navlinks">
+      <a href="bowling.html">Bowling</a>
+      <a href="billard.html">Billard</a>
+      <a href="arcade.html">Arcade</a>
+      <a href="restaurant.html">Restaurant</a>
+      <a href="groupes.html" class='on'>Groupes</a>
+      <a href="infos.html">Infos</a>
+      <a href="a-propos.html">À propos</a>
+  </div>
+  <a class="btn btn--solid btn--nav" href="https://cb.smartbowlcloud.com/self-checkin-online/shsktknz-bowling-de-lorangerie---badbowl/" target="_blank" rel="noopener">Réserver<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <button class="navburger" id="navburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-in">
+    <p class="drawer-t">Le lieu</p>
+      <a href="bowling.html">Bowling</a>
+      <a href="billard.html">Billard</a>
+      <a href="arcade.html">Arcade</a>
+      <a href="restaurant.html">Restaurant</a>
+      <a href="groupes.html" class='on'>Groupes</a>
+      <a href="infos.html">Infos</a>
+      <a href="a-propos.html">À propos</a>
+    <a class="btn btn--solid drawer-cta" href="https://cb.smartbowlcloud.com/self-checkin-online/shsktknz-bowling-de-lorangerie---badbowl/" target="_blank" rel="noopener">Réserver<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="drawer-tel"><a href="tel:+33367105240">03 67 10 52 40</a> · bowling<br><a href="tel:+33367105230">03 67 10 52 30</a> · restaurant</p>
+  </div>
+</div>
+
+<div class="page" id="top">
+<header class="pagehead uni uni--1" data-uni="1">
+  <div class="wrap">
+    <p class="kicker m-up">Groupes &amp; entreprises</p>
+    <h1 class="disp t-2">
+      <span class="m-line"><span>De 2 à 89 ans,</span></span>
+      <span class="m-line"><span><em>et de 2 à 200.</em></span></span>
+    </h1>
+    <p class="lead m-up d3">Anniversaires, EVJF et EVG, réunions professionnelles, séminaires, arbres de Noël CSE : nous adaptons la salle, les formules et les horaires. Réservation par téléphone, ou par mail au minimum 48 heures à l'avance.</p>
+  </div>
+</header>
+
+<section class="sect sect--sm">
+  <div class="wrap">
+    <div class="cols2 m-up d2">
+      <div class="data">
+        <h4>Anniversaire — 2 parties, moins de 16 ans</h4>
+        <div class="scrollx"><table class="tbl">
+          <thead><tr><th>Période</th><th>1 boisson</th><th>2 boissons</th><th>Gâteau</th></tr></thead>
+          <tbody>
+            <tr><td>Lun → ven avant 19h</td><td>12,90 €</td><td>14,90 €</td><td>16,90 €</td></tr>
+            <tr><td>Sam avant 19h, dim, fériés</td><td>15,50 €</td><td>17,50 €</td><td>19,50 €</td></tr>
+            <tr><td>Lun → jeu après 19h &amp; vacances</td><td>15,50 €</td><td>17,50 €</td><td>19,50 €</td></tr>
+          </tbody></table></div>
+        <p class="tiny" style="margin-top:16px">2 parties, location des chaussures, boissons non alcoolisées et bonbons, sundae ou gâteau. Formule 1 partie : 9,90 € ou 11,90 €. Sur réservation. Nourriture extérieure interdite.</p>
+      </div>
+      <div class="data">
+        <h4>Groupes — dès 20 personnes</h4>
+        <table class="tbl">
+          <thead><tr><th>Période</th><th>Par participant</th></tr></thead>
+          <tbody>
+            <tr><td>Lun → ven avant 19h</td><td>12,50 €</td></tr>
+            <tr><td>Lun → jeu après 19h, week-end avant 19h, vacances</td><td>15,00 €</td></tr>
+            <tr><td>Vendredi &amp; samedi après 19h</td><td class="up">18,00 €</td></tr>
+          </tbody></table>
+        <p class="tiny" style="margin-top:16px">2 parties, location des chaussures et une boisson au choix, hors alcools forts, cocktails et champagne.</p>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <article class="tile m-up"><span class="no">À table</span><h3 class="disp">Buffet à volonté</h3><p>Tarte flambée ou pizza à volonté avec un sundae : <strong>19,90 € par personne</strong>, sans minimum de participants.</p></article>
+      <article class="tile m-up d1"><span class="no">Cocktail</span><h3 class="disp">Dînatoire</h3><p>18 pièces à <strong>27 €</strong>, 20 pièces à <strong>29,50 €</strong> par personne. Minimum 20 personnes.</p></article>
+      <article class="tile m-up d2"><span class="no">Apéritif</span><h3 class="disp">Mauricettes</h3><p>3 mini-mauricettes à <strong>5,90 €</strong>, 6 mini-mauricettes et un bretzel à <strong>11,50 €</strong>. Réservation 4 jours avant.</p></article>
+      <article class="tile m-up d3"><span class="no">Entreprises</span><h3 class="disp">Séminaires &amp; CSE</h3><p>Salles de séminaire dans le bâtiment, privatisation de pistes, formules repas et chèques cadeaux.</p></article>
+    </div>
+
+    <div class="data m-up" style="margin-top:22px">
+      <h4>Demander un devis</h4>
+      <p class="body" style="margin:0 0 18px">Dites-nous la date, le nombre de participants et ce que vous cherchez — nous revenons vers vous sous 48 heures ouvrées.</p>
+      <div class="btnrow" style="margin-top:0"><a class="btn btn--solid" href="mailto:strasbourg@badbowl.fr?subject=Demande%20de%20devis%20groupe">Écrire au bowling<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--line" href="tel:+33367105240">03 67 10 52 40</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbons" aria-hidden="true">
+  <div class="ribbon ribbon--a"><div class="rib-row" data-band="1" data-speed="1.75"></div></div>
+  <div class="ribbon ribbon--b"><div class="rib-row" data-band="2" data-speed="1.05"></div></div>
+</div>
+<footer class="foot">
+    <div class="wrap">
+      <div class="footgrid">
+        <div class="foot-brand">
+          <p class="disp" style="font-size:clamp(22px,3vw,30px);margin:0 0 12px">BadBowl Strasbourg</p>
+          <p class="foot-addr">Parc de l'Orangerie<br>67000 Strasbourg</p>
+          <a class="btn btn--solid" style="margin-top:20px" href="https://cb.smartbowlcloud.com/self-checkin-online/shsktknz-bowling-de-lorangerie---badbowl/" target="_blank" rel="noopener">Réserver une piste<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <nav class="foot-col" aria-label="Les univers">
+          <h4>Le lieu</h4>
+          <a href="bowling.html">Le bowling</a>
+          <a href="billard.html">Le billard</a>
+          <a href="arcade.html">Arcade &amp; fléchettes</a>
+          <a href="restaurant.html">Le restaurant</a>
+        </nav>
+        <nav class="foot-col" aria-label="Informations pratiques">
+          <h4>Pratique</h4>
+          <a href="bowling.html#tarifs">Tarifs</a>
+          <a href="infos.html">Horaires</a>
+          <a href="infos.html">Accès &amp; parking</a>
+          <a href="groupes.html">Groupes &amp; entreprises</a>
+          <a href="a-propos.html">À propos</a>
+        </nav>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <a href="tel:+33367105240">03 67 10 52 40 <span>· bowling</span></a>
+          <a href="mailto:strasbourg@badbowl.fr">strasbourg@badbowl.fr</a>
+          <a href="tel:+33367105230">03 67 10 52 30 <span>· restaurant</span></a>
+          <a href="mailto:contact@jardinorangerie.fr">contact@jardinorangerie.fr</a>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <p>© 2026 BadBowl — Bowling de l'Orangerie, Strasbourg. Tous droits réservés.</p>
+        <p class="sig">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ===========================================================================
+   BADBOWL — comportements de page
+   Sept gestes, tous courts, tous en transform / opacity. Une seule boucle,
+   reveillee par le scroll et par le pointeur, jamais tournante a vide.
+   =========================================================================== */
+(function(){
+'use strict';
+
+var RM   = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE = window.matchMedia && matchMedia('(pointer:fine)').matches;
+var clamp01 = function(x){ return x < 0 ? 0 : x > 1 ? 1 : x; };
+
+/* ---------------------------------------------------------------------------
+   1 · PREPARATION DU DOM
+   Tout ce qui est mecanique est injecte ici, pas ecrit dans le markup : le
+   balayage des images, la coupe des chapeaux en mots, les cascades de listes.
+   Le HTML reste lisible et le contenu reste du contenu.
+   ------------------------------------------------------------------------- */
+
+// (a) un balayage par image devoilee
+Array.prototype.forEach.call(document.querySelectorAll('.m-img'), function(f){
+  var i = document.createElement('i');
+  i.className = 'sweep';
+  f.appendChild(i);
+});
+
+// (b) les chapeaux passent du bloc au mot — le decalage suit l'ordre de lecture
+function delayOf(el){
+  var m = el.className.match(/\bd([1-6])\b/);
+  return m ? parseInt(m[1], 10) * 0.08 : 0;
+}
+Array.prototype.forEach.call(document.querySelectorAll('.lead.m-up'), function(el){
+  var base = delayOf(el);
+  // on ne coupe que du texte simple ; tout balisage interne fait renoncer
+  if (/<(?!\/?(strong|em|b|i)\b)[a-z]/i.test(el.innerHTML)) return;
+  var words = el.textContent.split(/(\s+)/);
+  el.textContent = '';
+  var k = 0;
+  words.forEach(function(w){
+    if (!w.trim()){ el.appendChild(document.createTextNode(w)); return; }
+    var sp = document.createElement('span');
+    sp.className = 'w';
+    sp.textContent = w;
+    sp.style.transitionDelay = (base + k * 0.022).toFixed(3) + 's';
+    el.appendChild(sp);
+    k++;
+  });
+  el.classList.remove('m-up');
+  el.classList.add('m-words');
+});
+
+// (c) cascades : puces d'equipement et lignes de tarif
+Array.prototype.forEach.call(document.querySelectorAll('.chips, .tbl tbody'), function(g){
+  g.classList.add('m-stagger');
+  var kids = g.children;
+  for (var i = 0; i < kids.length; i++){
+    kids[i].style.transitionDelay = (i * 0.035).toFixed(3) + 's';
+  }
+});
+
+// (d) les lignes d'un meme titre sont decalees entre elles : c'est ce decalage
+//     qui fait lire un titre comme une phrase et non comme un bloc qui apparait
+Array.prototype.forEach.call(document.querySelectorAll('h1, h2'), function(h){
+  var lines = h.querySelectorAll('.m-line > span');
+  for (var i = 0; i < lines.length; i++){
+    lines[i].style.transitionDelay = (i * 0.11).toFixed(2) + 's';
+  }
+});
+
+/* ---------------------------------------------------------------------------
+   2 · REVELATIONS
+   ------------------------------------------------------------------------- */
+
+var MOVERS = '.m-up, .m-line, .m-img, .m-rule, .m-words, .m-stagger';
+
+function activate(el){
+  el.classList.add('in');
+  var c = el.querySelectorAll ? el.querySelectorAll('[data-count]') : [];
+  for (var i = 0; i < c.length; i++) countUp(c[i]);
+}
+
+if ('IntersectionObserver' in window && !RM){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (!en.isIntersecting) return;
+      activate(en.target);
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  Array.prototype.forEach.call(document.querySelectorAll(MOVERS), function(el){
+    if (el.closest('#hero')) return;   // le hero est joue au chargement
+    io.observe(el);
+  });
+} else {
+  Array.prototype.forEach.call(document.querySelectorAll(MOVERS), activate);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), countUp);
+}
+
+function countUp(el){
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  var to = parseInt(el.dataset.count, 10) || 0;
+  if (RM){ el.textContent = to; return; }
+  var t0 = performance.now(), dur = 1250;
+  (function step(now){
+    var u = clamp01((now - t0) / dur);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - u, 3)));
+    if (u < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------------------------------------------------------------------------
+   3 · OUVERTURE
+   Jouee une fois les polices posees : sinon les masques de ligne se rejouent
+   au reflow des webfonts et le titre sursaute.
+   ------------------------------------------------------------------------- */
+
+var opened = false;
+function openHero(){
+  if (opened) return;
+  opened = true;
+  // activate() et non classList.add : le hero porte desormais des compteurs
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#hero .m-up, #hero .m-line, #hero .m-img, #hero .m-words'),
+    activate
+  );
+}
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(function(){ requestAnimationFrame(openHero); });
+  setTimeout(openHero, 1500);
+} else {
+  requestAnimationFrame(openHero);
+}
+
+/* ---------------------------------------------------------------------------
+   4 · BANDES
+   Contenu reel du lieu, duplique pour boucler sans couture.
+   ------------------------------------------------------------------------- */
+
+var BANDS = {
+  '1': ['<b>32</b> pistes homologuées', '<b>8</b> tables de billard', '<b>170</b> couverts',
+        'Fléchettes connectées', 'Salle d\u2019arcade', 'Salles de séminaire', 'Ouvert jusqu\u2019à <b>3h</b>'],
+  '2': ['Bowling', 'Billard', 'Arcade', 'Fléchettes', 'Restaurant', 'Salon de thé', 'Séminaires'],
+  '3': ['Anniversaires', 'EVJF &amp; EVG', 'Séminaires', 'Comités d\u2019entreprise',
+        'Arbres de Noël', 'Chèques cadeaux', 'Groupes dès <b>20</b> personnes']
+};
+var bands = Array.prototype.map.call(document.querySelectorAll('[data-band]'), function(row){
+  var list = BANDS[row.getAttribute('data-band')] || [];
+  var one = list.map(function(t){ return '<i>' + t + ' <b>/</b></i>'; }).join('');
+  row.innerHTML = one + one;
+  // Les deux rubans partent dans le meme sens mais a des vitesses differentes :
+  // c'est l'ecart de vitesse, pas le sens, qui fait lire deux plans distincts.
+  return { row: row, w: 0, t: Math.random() * 300, speed: parseFloat(row.getAttribute('data-speed')) || 1 };
+});
+
+/* ---------------------------------------------------------------------------
+   5 · AMBIANCE — les trois univers
+   Chaque bande pese sur la lumiere de la page a hauteur de ce qu'elle occupe
+   reellement de la fenetre ; le reste du poids revient au socle graphite. La
+   page ne bascule donc jamais d'un coup : elle passe d'une lumiere a l'autre
+   pendant qu'on traverse la frontiere, comme on passe d'une salle a l'autre.
+   ------------------------------------------------------------------------- */
+
+var SHELL = { field:[7,8,12],  accent:[255,23,68], wash:[255,23,68] };
+var UNI = {
+  '1': { field:[7,8,12],   accent:[255,23,68],  wash:[255,23,68]  },   // le bowling
+  '2': { field:[5,11,18],  accent:[0,194,255],  wash:[0,194,255]  },   // le jeu
+  '3': { field:[18,14,9],  accent:[232,179,60], wash:[232,179,60] }    // la table
+};
+
+var uniSections = Array.prototype.map.call(document.querySelectorAll('[data-uni]'), function(el){
+  return { el: el, key: el.getAttribute('data-uni') };
+});
+var railLinks = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+var navLinks  = Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+var root = document.documentElement;
+var last = { f:'', a:'', w:'', g:'', r:'' };
+
+function ambience(){
+  var vh = window.innerHeight || 1;
+  var f = [0,0,0], a = [0,0,0], w = [0,0,0], total = 0;
+  var best = '', bestCover = 0;
+
+  for (var i = 0; i < uniSections.length; i++){
+    var r = uniSections[i].el.getBoundingClientRect();
+    var cover = clamp01((Math.min(r.bottom, vh) - Math.max(r.top, 0)) / vh);
+    if (cover <= 0) continue;
+    var p = UNI[uniSections[i].key] || SHELL;
+    for (var c = 0; c < 3; c++){
+      f[c] += p.field[c] * cover; a[c] += p.accent[c] * cover; w[c] += p.wash[c] * cover;
+    }
+    total += cover;
+    if (cover > bestCover){ bestCover = cover; best = uniSections[i].el.id; }
+  }
+
+  var rest = clamp01(1 - total);
+  for (var c2 = 0; c2 < 3; c2++){
+    f[c2] += SHELL.field[c2] * rest; a[c2] += SHELL.accent[c2] * rest; w[c2] += SHELL.wash[c2] * rest;
+  }
+  var norm = total + rest || 1;
+
+  var fs = 'rgb(' + Math.round(f[0]/norm) + ',' + Math.round(f[1]/norm) + ',' + Math.round(f[2]/norm) + ')';
+  var as = 'rgb(' + Math.round(a[0]/norm) + ',' + Math.round(a[1]/norm) + ',' + Math.round(a[2]/norm) + ')';
+  var ws = Math.round(w[0]/norm) + ',' + Math.round(w[1]/norm) + ',' + Math.round(w[2]/norm);
+  var gs = clamp01(total).toFixed(3);
+
+  if (fs !== last.f){ root.style.setProperty('--now-field', fs); last.f = fs; }
+  if (as !== last.a){ root.style.setProperty('--now-accent', as); last.a = as; }
+  if (ws !== last.w){ root.style.setProperty('--now-wash', ws); last.w = ws; }
+  if (gs !== last.g){ root.style.setProperty('--now-glow', gs); last.g = gs; }
+
+  var active = bestCover > 0.34 ? best : '';
+  if (active !== last.r){
+    last.r = active;
+    railLinks.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + active); });
+    navLinks.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + active); });
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   6 · RETRAIT DU HERO, PARALLAXE, NAV, RAPPEL MOBILE
+   Amplitudes volontairement basses : au-dela, l'image se decolle de sa legende
+   et le bloc entier se met a flotter.
+   ------------------------------------------------------------------------- */
+
+var hero   = document.getElementById('hero');
+var heroIn = hero && hero.querySelector('.hero-in');
+var heroBg = hero && hero.querySelector('.hero-bg img');
+var nav    = document.getElementById('nav');
+var mcta   = document.getElementById('mcta');
+var parEls = Array.prototype.slice.call(document.querySelectorAll('[data-par]'));
+var ribbonsLive = false;
+
+function scrollWork(dt){
+  var vh = window.innerHeight || 1;
+  var y  = window.pageYOffset || document.documentElement.scrollTop;
+
+  if (nav) nav.classList.toggle('stuck', y > 80);
+  if (mcta) mcta.classList.toggle('on', y > vh * 0.9);
+
+  // Deux moteurs additionnes. Un terme pilote par la position du bloc dans la
+  // fenetre — c'est de la manipulation directe, il tourne TOUJOURS, y compris
+  // quand le systeme demande de reduire les animations : sinon la page se fige
+  // des qu'un telephone passe en economie de batterie, Android activant ce
+  // reglage tout seul dans ce mode. Et une derive lente et permanente pour que
+  // la banderole reste vivante quand on s'arrete de defiler — celle-la est
+  // ramenee a 35 % en mode reduit, reduite mais pas supprimee.
+  ribbonsLive = false;
+  for (var b = 0; b < bands.length; b++){
+    var bd = bands[b];
+    var host = bd.row.parentNode.parentNode || bd.row.parentNode;
+    var rb = host.getBoundingClientRect();
+    if (rb.bottom < -60 || rb.top > vh + 60) continue;
+    ribbonsLive = true;
+    if (!bd.w) bd.w = bd.row.scrollWidth / 2 || 1;
+    bd.t += dt * 27 * bd.speed * (RM ? 0.35 : 1);
+    var prog = (vh - rb.top) / (vh + rb.height);
+    var d = bd.t + prog * bd.speed * bd.w * 0.85;
+    var m = ((d % bd.w) + bd.w) % bd.w;
+    bd.row.style.transform = 'translate3d(' + (m - bd.w).toFixed(1) + 'px,0,0)';
+  }
+
+  if (RM) return;
+
+  if (heroIn && y < vh * 1.25){
+    var u = clamp01(y / vh);
+    heroIn.style.transform = 'translate3d(0,' + (u * -56).toFixed(1) + 'px,0)';
+    heroIn.style.opacity = Math.max(0, 1 - u * 1.25).toFixed(3);
+    if (heroBg) heroBg.style.transform = 'scale(' + (1.08 + u * 0.06).toFixed(4) + ') translate3d(0,' + (u * 34).toFixed(1) + 'px,0)';
+  }
+
+  for (var i = 0; i < parEls.length; i++){
+    var el = parEls[i], r = el.getBoundingClientRect();
+    if (r.bottom < -120 || r.top > vh + 120) continue;
+    var im = el.querySelector('img');
+    if (!im || !el.classList.contains('in')) continue;
+    var c = (r.top + r.height / 2 - vh / 2) / vh;
+    im.style.transform = 'scale(1.05) translate3d(0,' + (c * parseFloat(el.dataset.par) * -100).toFixed(2) + 'px,0)';
+  }
+
+}
+
+/* ---------------------------------------------------------------------------
+   7 · LUMIERE AU POINTEUR — desktop seulement, a peine perceptible
+   ------------------------------------------------------------------------- */
+
+var plight = document.getElementById('plight');
+var pl = { x: -999, y: -999, on: false };
+if (FINE && !RM && plight){
+  addEventListener('pointermove', function(e){
+    pl.x = e.clientX; pl.y = e.clientY;
+    if (!pl.on){ pl.on = true; plight.classList.add('on'); }
+    request();
+  }, { passive: true });
+  addEventListener('pointerleave', function(){
+    pl.on = false; plight.classList.remove('on');
+  }, { passive: true });
+}
+
+/* ---------------------------------------------------------------------------
+   8 · UNE SEULE BOUCLE
+   Elle tourne tant que quelque chose bouge — la bande defilante la maintient
+   eveillee quand elle est a l'ecran, le reste la rendort.
+   ------------------------------------------------------------------------- */
+
+var queued = false, prev = 0;
+function tick(now){
+  queued = false;
+  var dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0.016;
+  prev = now;
+
+  ambience();
+  scrollWork(dt);
+  if (plight && pl.on) plight.style.transform = 'translate3d(' + pl.x + 'px,' + pl.y + 'px,0)';
+
+  // la boucle ne reste eveillee que tant qu'un ruban est a l'ecran
+  if (ribbonsLive) request();
+}
+function request(){
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(tick);
+}
+
+addEventListener('scroll', request, { passive: true });
+addEventListener('resize', function(){
+  for (var b = 0; b < bands.length; b++) bands[b].w = 0;
+  request();
+}, { passive: true });
+addEventListener('orientationchange', request, { passive: true });
+requestAnimationFrame(tick);
+
+
+/* ---------------------------------------------------------------------------
+   9 · LE MENU
+   Sept entrees ne tiennent pas dans l'ilot sous 1180 px : on ouvre un panneau
+   plein ecran. Le defilement de la page est bloque pendant l'ouverture, la
+   touche Echap ferme, et le focus reste dans le panneau.
+   ------------------------------------------------------------------------- */
+(function(){
+  var burger = document.getElementById('navburger');
+  var drawer = document.getElementById('drawer');
+  if (!burger || !drawer) return;
+  function open(){
+    drawer.hidden = false;
+    requestAnimationFrame(function(){ drawer.classList.add('on'); });
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('locked');
+  }
+  function close(){
+    drawer.classList.remove('on');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('locked');
+    setTimeout(function(){ drawer.hidden = true; }, 400);
+  }
+  burger.addEventListener('click', function(){
+    burger.getAttribute('aria-expanded') === 'true' ? close() : open();
+  });
+  drawer.addEventListener('click', function(e){ if (e.target === drawer) close(); });
+  Array.prototype.forEach.call(drawer.querySelectorAll('a'), function(a){
+    a.addEventListener('click', close);
+  });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && !drawer.hidden) close(); });
+})();
+
+})();
+
+</script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer }  from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass }      from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass }      from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass }      from 'three/addons/postprocessing/ShaderPass.js';
+
+/* ===========================================================================
+   BADBOWL — LES TROIS PLATEAUX
+   I   ORANGERIE — le mot en nuage de perles, dont le O est la boule
+   II  LE STRIKE — la boule, la piste, les dix quilles
+   III LE CASSE  — la blanche et les quinze billes
+
+   Chaque valeur de chaque chapitre est une fonction pure de sa progression de
+   defilement. Aucun etat, aucun ressort, aucune physique iterative : on remonte
+   et on retombe exactement sur l'image qu'on avait a la descente.
+   =========================================================================== */
+
+const RM  = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB = innerWidth < 860 || matchMedia('(pointer:coarse)').matches;
+const DPR = Math.min(MOB ? 1.55 : 1.9, devicePixelRatio || 1);
+
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, x) => { const t = clamp01((x - a) / ((b - a) || 1e-6)); return t * t * (3 - 2 * t); };
+const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
+
+const canvas = document.getElementById('scene');
+const heroCopy = document.querySelector('#hero .hero-in');
+// certaines pages n'ont pas de plateau du tout : on sort proprement
+if (!document.querySelector('[data-stage]')) { canvas.style.display = 'none'; }
+if (!canvas) throw new Error('canvas absent');
+
+/* ---------------------------------------------------------------------------
+   1 · RENDU
+   ------------------------------------------------------------------------- */
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+} catch (e){ canvas.style.display = 'none'; throw e; }
+renderer.setPixelRatio(DPR);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const MAXANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 220);
+camera.rotation.order = 'YXZ';
+
+// exactement les trois fonds de page de l'ambiance : tout ecart se lit comme
+// un rectangle sur le bord du canvas
+const BG = { word: new THREE.Color('#07080c'), strike: new THREE.Color('#07080c'),
+             brk: new THREE.Color('#050b12'), table: new THREE.Color('#120e09') };
+scene.background = BG.word.clone();
+scene.fog = new THREE.Fog(BG.word.clone(), 1, 100000);
+function setFog(col, near, far){
+  scene.fog.color.copy(col); scene.fog.near = near; scene.fog.far = far;
+}
+
+/* ---------------------------------------------------------------------------
+   2 · L'ENVIRONNEMENT
+   La qualite d'une resine tient entierement a ce qu'elle reflete. On fabrique
+   donc une carte equirectangulaire aux mesures du lieu : bande de plafond
+   chaude, neon rouge cote deck, neon cyan cote piste, reflet de sol. Ce ne sont
+   pas des lumieres decoratives, ce sont les reflets qui courent reellement sur
+   une boule au BadBowl.
+   ------------------------------------------------------------------------- */
+
+function buildEnvironment(){
+  const W = 1024, H = 512;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0.00, '#0d131f'); g.addColorStop(0.32, '#161d2b');
+  g.addColorStop(0.52, '#0a0d15'); g.addColorStop(1.00, '#04050a');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+  x.filter = 'blur(14px)';
+  x.fillStyle = '#ffe9d2'; x.globalAlpha = .95; x.fillRect(-40, 44, W + 80, 30);
+  x.globalAlpha = .35; x.fillRect(-40, 96, W + 80, 12);
+  x.globalAlpha = 1;
+  x.fillStyle = '#ff1744'; x.fillRect(46, 196, 300, 26);
+  x.globalAlpha = .5;  x.fillRect(700, 236, 190, 16);
+  x.globalAlpha = 1;
+  x.fillStyle = '#00c2ff'; x.fillRect(470, 214, 340, 20);
+  x.globalAlpha = .45; x.fillRect(140, 262, 170, 12);
+  x.globalAlpha = .5; x.fillStyle = '#1b2740'; x.fillRect(0, 330, W, 40);
+  x.filter = 'none'; x.globalAlpha = 1;
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  const env = pmrem.fromEquirectangular(tex).texture;
+  tex.dispose(); pmrem.dispose();
+  return env;
+}
+scene.environment = buildEnvironment();
+
+const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-3.2, 5.4, 4.2); scene.add(key);
+const rimA = new THREE.DirectionalLight(0xff1744, 2.6); rimA.position.set(4.6, 1.2, -3.4); scene.add(rimA);
+const rimB = new THREE.DirectionalLight(0x00c2ff, 2.2); rimB.position.set(-4.4, 0.6, -3.8); scene.add(rimB);
+scene.add(new THREE.AmbientLight(0x26304a, 0.8));
+// La salle du restaurant est la seule piece chaude du batiment : elle a sa
+// propre lumiere, eteinte partout ailleurs.
+const warmKey = new THREE.DirectionalLight(0xffc287, 0);
+warmKey.position.set(-1.4, 3.2, 2.0); scene.add(warmKey);
+const warmFill = new THREE.DirectionalLight(0xff9c4d, 0);
+warmFill.position.set(2.6, 1.4, -1.8); scene.add(warmFill);
+
+/* ---------------------------------------------------------------------------
+   3 · OMBRE DE CONTACT
+   ------------------------------------------------------------------------- */
+
+function shadowTexture(){
+  const S = 256, c = document.createElement('canvas');
+  c.width = c.height = S;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(S/2, S/2, 0, S/2, S/2, S/2);
+  g.addColorStop(0, 'rgba(0,0,0,.78)'); g.addColorStop(.45, 'rgba(0,0,0,.34)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, S, S);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const ballShadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(4.4, 4.4),
+  new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: .9 })
+);
+ballShadow.rotation.x = -Math.PI / 2;
+ballShadow.visible = false;
+scene.add(ballShadow);
+
+/* ---------------------------------------------------------------------------
+   4 · LA BOULE
+   Les trois trous sont de la VRAIE geometrie : les sommets qui tombent dans le
+   cone d'un trou sont rentres avec un profil adouci, puis les normales sont
+   recalculees. Trois disques noirs plaques feraient illusion de face et
+   casseraient des le premier degre d'inclinaison.
+   ------------------------------------------------------------------------- */
+
+const HOLES = [
+  { dir: new THREE.Vector3( 0.30, 0.58, 0.76).normalize(), ang: 0.128 },
+  { dir: new THREE.Vector3(-0.30, 0.58, 0.76).normalize(), ang: 0.128 },
+  { dir: new THREE.Vector3( 0.00, 0.05, 1.00).normalize(), ang: 0.150 }
+];
+
+function bowlingBallGeometry(R){
+  const g = new THREE.SphereGeometry(R, MOB ? 96 : 168, MOB ? 64 : 116);
+  const pos = g.attributes.position;
+  const v = new THREE.Vector3(), n = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++){
+    v.fromBufferAttribute(pos, i);
+    n.copy(v).normalize();
+    let d = 0;
+    for (const h of HOLES){
+      const a = Math.acos(Math.min(1, Math.max(-1, n.dot(h.dir))));
+      if (a >= h.ang) continue;
+      d = Math.max(d, R * 0.155 * smoother(Math.min(1, (1 - a / h.ang) * 1.35)));
+    }
+    if (d > 0) v.setLength(R - d);
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  pos.needsUpdate = true;
+  g.computeVertexNormals();
+  return g;
+}
+
+const MARBLE = `
+float bhash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453123); }
+float bnoise(vec3 p){
+  vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+  return mix(mix(mix(bhash(i),bhash(i+vec3(1,0,0)),f.x), mix(bhash(i+vec3(0,1,0)),bhash(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(bhash(i+vec3(0,0,1)),bhash(i+vec3(1,0,1)),f.x), mix(bhash(i+vec3(0,1,1)),bhash(i+vec3(1,1,1)),f.x),f.y),f.z);
+}
+float bfbm(vec3 p){ return bnoise(p)*0.55 + bnoise(p*2.1)*0.28 + bnoise(p*4.3)*0.17; }
+`;
+
+const ballMat = new THREE.MeshPhysicalMaterial({
+  color: 0xffffff, roughness: 0.14, metalness: 0.0,
+  clearcoat: 1.0, clearcoatRoughness: 0.035, envMapIntensity: 1.45
+});
+ballMat.onBeforeCompile = sh => {
+  sh.uniforms.cA = { value: new THREE.Color(0x2b0510) };
+  sh.uniforms.cB = { value: new THREE.Color(0xb3122c) };
+  sh.uniforms.cC = { value: new THREE.Color(0x37122b) };
+  sh.vertexShader = 'varying vec3 vLocalPos;\n' + sh.vertexShader.replace(
+    '#include <begin_vertex>', '#include <begin_vertex>\n vLocalPos = position;');
+  sh.fragmentShader = 'varying vec3 vLocalPos;\nuniform vec3 cA;\nuniform vec3 cB;\nuniform vec3 cC;\n' + MARBLE + sh.fragmentShader;
+  sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `
+    #include <color_fragment>
+    float mv = bfbm(vLocalPos * 2.1);
+    float sw = bfbm(vLocalPos * 0.9 + vec3(mv * 1.6));
+    vec3 marb = mix(cA, cB, smoothstep(0.34, 0.72, sw));
+    marb = mix(marb, cC, smoothstep(0.62, 0.86, mv) * 0.85);
+    diffuseColor.rgb *= marb;
+  `);
+};
+
+const ball = new THREE.Mesh(bowlingBallGeometry(1), ballMat);
+ball.visible = false;
+scene.add(ball);
+
+/* ---------------------------------------------------------------------------
+   5 · LE MOT — ORANGERIE en perles instanciees
+   Le mot est compose dans la VRAIE police du site sur un canvas, puis on
+   echantillonne son alpha : chaque pixel qui passe le seuil peut porter une
+   perle. Le O est retire de l'echantillonnage et remplace par la boule elle
+   meme, a la hauteur de capitale exacte.
+   Le passage nuage -> mot vit dans le vertex shader, pilote par UN scalaire :
+   aucune matrice n'est reecrite par frame.
+   ------------------------------------------------------------------------- */
+
+const BEADS   = MOB ? 9000 : 22000;
+const BSEG    = MOB ? [6, 5] : [9, 7];
+const WORD_W  = 9.6;                       // largeur du mot en unites monde
+
+const wordGroup = new THREE.Group();
+wordGroup.visible = false;
+scene.add(wordGroup);
+
+const wordUni = { uBuild: { value: 0 }, uOut: { value: 0 }, uTime: { value: 0 } };
+const WORD = { ready: false, ballX: 0, ballY: 0, ballR: 0.5, h: 1 };
+let beadMesh = null, beadMesh2 = null;
+
+function beadMaterial(){
+  const mat = new THREE.MeshStandardMaterial({
+    roughness: 0.16, metalness: 0.0, envMapIntensity: 1.5, transparent: true, opacity: 1
+  });
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uBuild = wordUni.uBuild;
+    sh.uniforms.uOut = wordUni.uOut;
+    sh.uniforms.uTime = wordUni.uTime;
+    sh.vertexShader = 'attribute vec3 aScatter;\nattribute float aDelay;\nuniform float uBuild;\nuniform float uOut;\nuniform float uTime;\n' + sh.vertexShader;
+    sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', [
+      'vec4 mvPosition = vec4( transformed, 1.0 );',
+      '#ifdef USE_INSTANCING',
+      '  mvPosition = instanceMatrix * mvPosition;',
+      '#endif',
+      'float b = clamp((uBuild - aDelay) / max(1.0 - aDelay, 0.0001), 0.0, 1.0);',
+      'b = b * b * (3.0 - 2.0 * b);',
+      'mvPosition.xyz += aScatter * (1.0 - b);',
+      'mvPosition.xyz += aScatter * uOut * 0.42;',
+      'mvPosition.y += sin(uTime * 0.9 + aDelay * 34.0) * 0.012 * b;',
+      'mvPosition = modelViewMatrix * mvPosition;',
+      'gl_Position = projectionMatrix * mvPosition;'
+    ].join('\n'));
+  };
+  return mat;
+}
+
+/* Composition d'une ligne sur son propre canvas : chaque lettre est posee a son
+   avance calculee, ce qui donne un vrai interlettrage (ctx.letterSpacing n'est
+   pas fiable partout). On renvoie les pixels retenus et les metriques reelles. */
+function sampleLine(txt, font, stretch, trackEm, skipFirst){
+  const PAD = 40;
+  const fs = parseInt(font.match(/(\d+)px/)[1], 10);
+  const track = fs * trackEm;
+  const probe = document.createElement('canvas').getContext('2d');
+  probe.font = font;
+
+  const adv = [];
+  let natW = 0;
+  for (let i = 0; i < txt.length; i++){
+    const w = probe.measureText(txt[i]).width * stretch;
+    adv.push(w); natW += w + track;
+  }
+  natW -= track;
+
+  const m = probe.measureText(txt);
+  const asc = m.actualBoundingBoxAscent || fs * 0.72;
+  const dsc = Math.max(2, m.actualBoundingBoxDescent || fs * 0.02);
+
+  const W = Math.ceil(natW) + PAD * 2;
+  const H = Math.ceil(asc + dsc) + PAD * 2;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.font = font; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
+
+  let cx = PAD;
+  for (let i = 0; i < txt.length; i++){
+    x.save(); x.translate(cx, PAD + asc); x.scale(stretch, 1);
+    x.fillText(txt[i], 0, 0); x.restore();
+    cx += adv[i] + track;
+  }
+
+  const data = x.getImageData(0, 0, W, H).data;
+  const skipTo = skipFirst ? PAD + adv[0] + track * 0.5 : -1;
+  const pick = [];
+  for (let py = 0; py < H; py++){
+    for (let px = 0; px < W; px++){
+      if (px < skipTo) continue;
+      if (data[(py * W + px) * 4 + 3] > 140) pick.push(py * W + px);
+    }
+  }
+  return { pick, W, H, PAD, asc, firstX: PAD, firstW: adv[0] };
+}
+
+function buildLine(smp, worldW, count, rBead, redRatio, dFrom, dSpan, ppw){
+  const s = worldW / smp.W;
+
+  // Le nombre de perles doit suivre la taille du mot A L'ECRAN, pas une valeur
+  // fixe. Sur une fenetre etroite, un compte fige sature completement les
+  // lettres : les contreformes se bouchent et le mot devient une barre pleine.
+  // On vise donc un recouvrement de 1,9 fois l'aire des lettres — assez pour
+  // que le trait soit plein, assez peu pour que les trous restent des trous.
+  if (ppw){
+    const pxPer = s * ppw;
+    const letterArea = smp.pick.length * pxPer * pxPer;
+    const beadArea = Math.PI * Math.pow(rBead * ppw, 2);
+    if (beadArea > 0){
+      count = Math.max(700, Math.min(count, Math.round(letterArea / beadArea * 1.9)));
+    }
+  }
+  const h = smp.H * s;
+  const geo = new THREE.SphereGeometry(1, BSEG[0], BSEG[1]);
+  const mesh = new THREE.InstancedMesh(geo, beadMaterial(), count);
+  mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+  mesh.frustumCulled = false;
+
+  const scatter = new Float32Array(count * 3);
+  const delay = new Float32Array(count);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion();
+  const P = new THREE.Vector3(), S = new THREE.Vector3(), col = new THREE.Color();
+  const BONE = new THREE.Color(0xeef1f6), RED = new THREE.Color(0xff1744);
+
+  for (let i = 0; i < count; i++){
+    const idx = smp.pick[(Math.random() * smp.pick.length) | 0];
+    const px = idx % smp.W, py = (idx / smp.W) | 0;
+    P.set(
+      (px / smp.W - 0.5) * worldW + (Math.random() - 0.5) * s * 2,
+      (0.5 - py / smp.H) * h + (Math.random() - 0.5) * s * 2,
+      (Math.random() - 0.5) * worldW * 0.03
+    );
+    S.setScalar(rBead * (0.74 + Math.random() * 0.58));
+    M.compose(P, Q, S);
+    mesh.setMatrixAt(i, M);
+
+    col.copy(Math.random() < redRatio ? RED : BONE).multiplyScalar(0.76 + Math.random() * 0.46);
+    mesh.setColorAt(i, col);
+
+    const a = Math.random() * Math.PI * 2, e = Math.acos(Math.random() * 2 - 1);
+    const r = worldW * (0.18 + Math.random() * 0.62);
+    scatter[i * 3]     = Math.sin(e) * Math.cos(a) * r * 1.35;
+    scatter[i * 3 + 1] = Math.cos(e) * r * 0.62;
+    scatter[i * 3 + 2] = Math.sin(e) * Math.sin(a) * r * 0.75 + Math.random() * 3.0;
+    delay[i] = dFrom + Math.random() * dSpan;
+  }
+
+  geo.setAttribute('aScatter', new THREE.InstancedBufferAttribute(scatter, 3));
+  geo.setAttribute('aDelay',   new THREE.InstancedBufferAttribute(delay, 1));
+  mesh.instanceMatrix.needsUpdate = true;
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+
+  const g = new THREE.Group();
+  g.add(mesh);
+  return { group: g, mesh, h, s, cap: smp.asc * s,
+           firstCx: ((smp.firstX + smp.firstW * 0.5) / smp.W - 0.5) * worldW,
+           capMidY: (0.5 - (smp.PAD + smp.asc * 0.5) / smp.H) * h };
+}
+
+function buildWord(){
+  const FS = 260;
+  // meme fonte que les titres du site : le mot 3D EST le titre, il ne peut pas
+  // etre compose dans autre chose
+  const f1 = '800 ' + FS + 'px Epilogue, "Helvetica Neue", Arial, sans-serif';
+  const f2 = '600 ' + Math.round(FS * 0.40) + 'px Epilogue, "Helvetica Neue", Arial, sans-serif';
+
+  const s1 = sampleLine('ORANGERIE',  f1, 1.02, 0.000, true);
+  const s2 = sampleLine('STRASBOURG', f2, 1.00, 0.40,  false);
+  if (!s1.pick.length) return;
+
+  // Taille minimale d'une perle A L'ECRAN. Sous ~2,5 px de diametre, une sphere
+  // tombe entre les centres de pixels et, sans MSAA, n'est tout simplement
+  // jamais rasterisee : c'est ce qui faisait disparaitre la seconde ligne.
+  const vw = canvas.clientWidth || innerWidth, vh = canvas.clientHeight || innerHeight;
+  const frac  = MOB ? 0.90 : 0.74;
+  const halfW = (WORD_W * 0.5) / frac;
+  const halfH = halfW / Math.max(0.35, vw / vh);
+  const pxPerWorld = vh / (2 * halfH);
+  const minR = 1.22 / pxPerWorld;
+
+  // La ville prend plus de largeur sur mobile : c'est le seul moyen de garder
+  // assez de perles dans la hauteur des capitales pour que ca reste lisible.
+  const W2 = WORD_W * (MOB ? 0.80 : 0.52);
+
+  const L1 = buildLine(s1, WORD_W, Math.round(BEADS * 0.78),
+                       Math.max(minR, WORD_W * 0.0024), 0.10, 0.00, 0.46, pxPerWorld);
+  const L2 = buildLine(s2, W2, Math.round(BEADS * 0.22),
+                       Math.max(minR, WORD_W * 0.0016), 0.00, 0.30, 0.36, pxPerWorld);
+
+  const gap = L1.cap * 0.46;
+  const total = L1.h + gap + L2.h;
+  L1.group.position.y =  total * 0.5 - L1.h * 0.5;
+  L2.group.position.y =  total * 0.5 - L1.h - gap - L2.h * 0.5;
+
+  wordGroup.add(L1.group, L2.group);
+  beadMesh = L1.mesh;
+  beadMesh2 = L2.mesh;
+
+  WORD.h = total;
+  WORD.ballR = L1.cap * 0.5;
+  WORD.ballX = L1.firstCx;
+  WORD.ballY = L1.group.position.y + L1.capMidY;
+  WORD.ready = true;
+}
+
+// la police doit etre posee avant l'echantillonnage, sinon on compose le mot
+// dans la police de repli et la forme est fausse
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(buildWord);
+  setTimeout(() => { if (!WORD.ready) buildWord(); }, 2200);
+} else {
+  buildWord();
+}
+
+/* ---------------------------------------------------------------------------
+   6 · LES QUILLES ET LA PISTE
+   ------------------------------------------------------------------------- */
+
+function pinTexture(){
+  const W = 128, H = 512, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f4f5f7'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#e6e8ec'; x.fillRect(0, H - 40, W, 40);
+  x.fillStyle = '#ff1744';
+  x.fillRect(0, Math.round(H * 0.235), W, Math.round(H * 0.052));
+  x.fillRect(0, Math.round(H * 0.318), W, Math.round(H * 0.036));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = MAXANISO; return t;
+}
+function pinGeometry(){
+  const prof = [[0,0],[.30,0],[.36,.05],[.375,.14],[.34,.28],[.245,.40],[.19,.49],[.183,.575],
+                [.235,.675],[.267,.775],[.24,.875],[.172,.965],[.112,1.04],[.055,1.085],[0,1.10]];
+  return new THREE.LatheGeometry(prof.map(v => new THREE.Vector2(v[0], v[1])), MOB ? 22 : 40);
+}
+const PIN_N = 10;
+const pins = new THREE.InstancedMesh(pinGeometry(), new THREE.MeshPhysicalMaterial({
+  map: pinTexture(), roughness: 0.2, clearcoat: 0.9, clearcoatRoughness: 0.09, envMapIntensity: 1.05
+}), PIN_N);
+pins.frustumCulled = false;
+
+const PIN_BASE = [];
+{
+  const gap = 0.62;
+  for (let row = 0; row < 4; row++){
+    for (let c = 0; c <= row; c++){
+      const seed = (row * 7 + c * 13) * 0.618 % 1;
+      PIN_BASE.push({
+        x: (c - row / 2) * gap, z: -row * gap * 0.866,
+        vx: (c - row / 2) * 2.1 + (seed - 0.5) * 2.4,
+        vy: 1.5 + seed * 2.6, vz: 3.6 + seed * 2.2 + row * 0.5,
+        spin: (seed - 0.5) * 13, delay: row * 0.05 + seed * 0.05
+      });
+    }
+  }
+}
+
+{
+  const m0 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), s0 = new THREE.Vector3(1, 1, 1), v0 = new THREE.Vector3();
+  for (let i = 0; i < PIN_N; i++){
+    v0.set(PIN_BASE[i].x, 0, -14 + PIN_BASE[i].z);
+    pins.setMatrixAt(i, m0.compose(v0, q0, s0));
+  }
+  pins.instanceMatrix.needsUpdate = true;
+}
+
+const lanePlane = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 60),
+  new THREE.MeshPhysicalMaterial({ color: 0x161d2c, roughness: 0.22, envMapIntensity: 1.05 }));
+lanePlane.rotation.x = -Math.PI / 2; lanePlane.position.set(0, -0.001, -14);
+
+const gutterMat = new THREE.MeshPhysicalMaterial({ color: 0x0a0e17, roughness: 0.35, envMapIntensity: 1.1 });
+const gutterL = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 60), gutterMat);
+const gutterR = gutterL.clone();
+gutterL.rotation.x = gutterR.rotation.x = -Math.PI / 2;
+gutterL.position.set(-2.20, -0.07, -14);
+gutterR.position.set( 2.20, -0.07, -14);
+
+// Sol et fond de salle. Sans eux, la piste est une bande qui flotte dans le
+// vide et ses bords tranchent net sur du noir — c'est ce qui se lisait comme
+// des hachures. Le brouillard les dissout au loin au lieu de montrer un bord.
+const roomFloor = new THREE.Mesh(new THREE.PlaneGeometry(80, 120),
+  new THREE.MeshPhysicalMaterial({ color: 0x0b0e15, roughness: 0.62, metalness: 0, envMapIntensity: 0.5 }));
+roomFloor.rotation.x = -Math.PI / 2;
+roomFloor.position.set(0, -0.16, -20);
+
+const roomBack = new THREE.Mesh(new THREE.PlaneGeometry(80, 20),
+  new THREE.MeshPhysicalMaterial({ color: 0x11151f, roughness: 0.75, envMapIntensity: 0.45 }));
+roomBack.position.set(0, 9.4, -30);
+
+// bandeau de neon au-dessus du deck : il donne un fond a la silhouette des
+// quilles au lieu de les laisser se decouper sur du noir
+function glowTexture(){
+  const W = 256, H = 64, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(W/2, H/2, 0, W/2, H/2, W/2);
+  g.addColorStop(0, 'rgba(255,255,255,.95)');
+  g.addColorStop(.35, 'rgba(255,255,255,.34)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+// Un aplat additif se lit comme un voile rouge sur tout le haut du cadre. Avec
+// un degrade radial, la lumiere a un centre et des bords : c'est un neon, pas
+// un filtre.
+const deckGlow = new THREE.Mesh(new THREE.PlaneGeometry(22, 5.5),
+  new THREE.MeshBasicMaterial({ map: glowTexture(), color: 0xff1744, transparent: true, opacity: 0.30,
+                                blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+deckGlow.position.set(0, 3.2, -17.6);
+
+const strikeGroup = new THREE.Group();
+strikeGroup.add(roomFloor, roomBack, deckGlow, lanePlane, gutterL, gutterR, pins);
+strikeGroup.visible = false;
+scene.add(strikeGroup);
+
+/* ---------------------------------------------------------------------------
+   7 · LE BILLARD
+   Chaque bille porte sa vraie texture : numero dans un disque blanc sur deux
+   faces opposees, bande de couleur pour les rayees.
+   ------------------------------------------------------------------------- */
+
+const POOL_COL = ['#f2c200','#1f4fd8','#e0202b','#6b2fb5','#ff7a1a','#1f9d55','#8a2b2b','#101014'];
+function poolTexture(num){
+  const W = MOB ? 256 : 512, H = W / 2;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const striped = num > 8, col = POOL_COL[(num - 1) % 8];
+  if (striped){ x.fillStyle = '#f6f4ef'; x.fillRect(0, 0, W, H); x.fillStyle = col; x.fillRect(0, H * 0.26, W, H * 0.48); }
+  else { x.fillStyle = col; x.fillRect(0, 0, W, H); }
+  [0.25, 0.75].forEach(u => {
+    const cx = u * W, cy = H * 0.5, r = H * 0.22;
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = '#f8f6f1'; x.fill();
+    x.fillStyle = '#14161c';
+    x.font = 'bold ' + Math.round(r * 1.12) + 'px Arial, Helvetica, sans-serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(String(num), cx, cy + r * 0.04);
+  });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = MAXANISO; return t;
+}
+
+const BR = 0.16;
+const poolGeo = new THREE.SphereGeometry(BR, MOB ? 28 : 48, MOB ? 20 : 34);
+const poolBalls = [];
+for (let i = 1; i <= 15; i++){
+  poolBalls.push(new THREE.Mesh(poolGeo, new THREE.MeshPhysicalMaterial({
+    map: poolTexture(i), roughness: 0.075, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.5
+  })));
+}
+const cueBall = new THREE.Mesh(poolGeo, new THREE.MeshPhysicalMaterial({
+  color: 0xf7f5f0, roughness: 0.07, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.5
+}));
+
+function feltTexture(){
+  const W = 1024, H = 512, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#14507f'; x.fillRect(0, 0, W, H);
+  const g = x.createRadialGradient(W * .46, H * .38, 0, W * .5, H * .5, W * .62);
+  g.addColorStop(0, 'rgba(64,150,214,.34)'); g.addColorStop(1, 'rgba(4,22,40,.5)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const img = x.getImageData(0, 0, W, H), d = img.data;
+  // amplitude divisee par trois : un bruit par pixel a pleine force moire
+  // en fuyante et se lit comme des hachures
+  for (let i = 0; i < d.length; i += 4){ const n = (Math.random() - 0.5) * 5; d[i] += n; d[i+1] += n; d[i+2] += n; }
+  x.putImageData(img, 0, 0);
+  x.strokeStyle = 'rgba(255,255,255,.10)'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(W * 0.26, 0); x.lineTo(W * 0.26, H); x.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = MAXANISO; return t;
+}
+
+const felt = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 3.8),
+  new THREE.MeshPhysicalMaterial({ map: feltTexture(), roughness: 0.95, envMapIntensity: .5 }));
+felt.rotation.x = -Math.PI / 2;
+
+const railMat = new THREE.MeshPhysicalMaterial({ color: 0x2f2117, roughness: 0.32, clearcoat: .6, envMapIntensity: 1.1 });
+const rails = new THREE.Group();
+[[0, 2.06, 8.4, .52], [0, -2.06, 8.4, .52]].forEach(r => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(r[2], 0.22, r[3]), railMat);
+  m.position.set(r[0], 0.09, r[1]); rails.add(m);
+});
+[[-4.06, 0, .52, 4.6], [4.06, 0, .52, 4.6]].forEach(r => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(r[2], 0.22, r[3]), railMat);
+  m.position.set(r[0], 0.09, r[1]); rails.add(m);
+});
+
+const breakGroup = new THREE.Group();
+breakGroup.add(felt, rails, cueBall);
+poolBalls.forEach(b => breakGroup.add(b));
+breakGroup.visible = false;
+scene.add(breakGroup);
+
+const RACK = [];
+{
+  const gap = BR * 2.02, apexX = 1.15;
+  let k = 0;
+  for (let row = 0; row < 5; row++){
+    for (let c = 0; c <= row; c++){
+      const seed = ((k * 29 + 17) % 97) / 97;
+      RACK.push({
+        x: apexX + row * gap * 0.866, z: (c - row / 2) * gap,
+        dirx: 0.35 + row * 0.20 + seed * 0.30,
+        dirz: (c - row / 2) * 0.62 + (seed - 0.5) * 0.42,
+        speed: 1.5 + seed * 1.7 - row * 0.14,
+        delay: row * 0.028 + seed * 0.02
+      });
+      k++;
+    }
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   7bis · LA TABLE — le couvert et la cloche
+   Tout est au tour : l'assiette, la cloche, le pied du verre. Un profil de
+   quinze points revolu sur 64 segments donne une ceramique et un metal justes
+   pour une fraction du cout d'un maillage importe — et la cloche polie renvoie
+   la carte d'environnement, ce qui est exactement ce qui la rend credible.
+   ------------------------------------------------------------------------- */
+
+const tableGroup = new THREE.Group();
+tableGroup.visible = false;
+scene.add(tableGroup);
+
+function lathe(prof, seg){
+  return new THREE.LatheGeometry(prof.map(v => new THREE.Vector2(v[0], v[1])), seg || 64);
+}
+
+// nappe / plateau de table
+const tableTop = new THREE.Mesh(
+  new THREE.CylinderGeometry(2.5, 2.5, 0.10, 72),
+  new THREE.MeshPhysicalMaterial({ color: 0x2b1d13, roughness: 0.62, clearcoat: 0.25, envMapIntensity: 0.7 })
+);
+tableTop.position.y = -0.05;
+tableGroup.add(tableTop);
+
+// assiette : rebord marque, creux central
+const plate = new THREE.Mesh(
+  lathe([[0,.030],[.28,.030],[.40,.045],[.52,.088],[.61,.122],[.635,.140],[.615,.150],[.50,.115],[.38,.070],[.26,.052],[0,.052]]),
+  new THREE.MeshPhysicalMaterial({ color: 0xf3f1ec, roughness: 0.13, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.25 })
+);
+tableGroup.add(plate);
+
+// LE PLAT — un burger monte couche par couche et une portion de frites.
+// Tout le realisme tient a quatre details : les grains de sesame poses un par un
+// sur le dome, le bord de steak irregulier, la salade froissee par un bruit
+// sinusoidal, et le vernis (clearcoat) qui simule le gras sur les frites. Sans
+// eux on obtient un empilement de disques colores.
+const dish = new THREE.Group();
+{
+  const BX = -0.12, BZ = 0.02;          // centre du burger sur l'assiette
+  const R  = 0.245;                     // rayon du pain
+
+  // ── pain du bas ──────────────────────────────────────────────────────────
+  const bunMat = new THREE.MeshPhysicalMaterial({
+    color: 0xd8973f, roughness: 0.62, clearcoat: 0.30, clearcoatRoughness: 0.55, envMapIntensity: 0.85 });
+  const bunLowMat = new THREE.MeshPhysicalMaterial({
+    color: 0xc9863a, roughness: 0.68, clearcoat: 0.22, envMapIntensity: 0.8 });
+  const bunBottom = new THREE.Mesh(
+    lathe([[0,0],[.19,0],[.222,.016],[.238,.046],[.232,.078],[.205,.095],[.13,.103],[0,.104]], 56), bunLowMat);
+  bunBottom.position.set(BX, 0.052, BZ);
+  bunBottom.scale.setScalar(R / 0.238);
+  dish.add(bunBottom);
+
+  // ── steak : bord irregulier, sinon on lit un palet ───────────────────────
+  const pg = new THREE.CylinderGeometry(0.246, 0.238, 0.082, 44, 1);
+  {
+    const a = pg.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < a.count; i++){
+      v.fromBufferAttribute(a, i);
+      const rr = Math.hypot(v.x, v.z);
+      if (rr > 0.05){
+        const an = Math.atan2(v.z, v.x);
+        const k = 1 + (Math.sin(an * 11) * 0.026 + Math.sin(an * 7 + 1.7) * 0.018);
+        a.setXYZ(i, v.x * k, v.y + Math.sin(an * 9) * 0.004, v.z * k);
+      }
+    }
+    pg.computeVertexNormals();
+  }
+  const patty = new THREE.Mesh(pg, new THREE.MeshPhysicalMaterial({
+    color: 0x4c2a15, roughness: 0.58, clearcoat: 0.45, clearcoatRoughness: 0.42, envMapIntensity: 0.9 }));
+  patty.position.set(BX, 0.147, BZ);
+  dish.add(patty);
+
+  // ── fromage fondu : la tranche et quatre coulures ────────────────────────
+  const cheeseMat = new THREE.MeshPhysicalMaterial({
+    color: 0xf0a72a, roughness: 0.34, clearcoat: 0.75, clearcoatRoughness: 0.25, envMapIntensity: 1.05 });
+  const cheese = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.011, 0.46), cheeseMat);
+  cheese.position.set(BX, 0.193, BZ);
+  cheese.rotation.y = 0.32;
+  dish.add(cheese);
+  for (let i = 0; i < 4; i++){
+    const a = 0.32 + i * Math.PI / 2 + 0.35;
+    const drip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.052, 0.011), cheeseMat);
+    drip.position.set(BX + Math.cos(a) * 0.215, 0.172, BZ + Math.sin(a) * 0.215);
+    drip.rotation.y = -a;
+    dish.add(drip);
+  }
+
+  // ── oignon ───────────────────────────────────────────────────────────────
+  const onion = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.013, 8, 34),
+    new THREE.MeshPhysicalMaterial({ color: 0xefe6ef, roughness: 0.42, clearcoat: 0.6, envMapIntensity: 1 }));
+  onion.rotation.x = -Math.PI / 2;
+  onion.position.set(BX + 0.01, 0.207, BZ - 0.01);
+  dish.add(onion);
+
+  // ── tomate ───────────────────────────────────────────────────────────────
+  const tomato = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.20, 0.026, 36),
+    new THREE.MeshPhysicalMaterial({ color: 0xbe2a1c, roughness: 0.30, clearcoat: 0.85, clearcoatRoughness: 0.18, envMapIntensity: 1.15 }));
+  tomato.position.set(BX - 0.012, 0.226, BZ + 0.012);
+  dish.add(tomato);
+
+  // ── salade : un tore froisse par deux sinus, c'est ce qui la rend vivante ─
+  const lg = new THREE.TorusGeometry(0.215, 0.054, 11, 48);
+  {
+    const a = lg.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < a.count; i++){
+      v.fromBufferAttribute(a, i);
+      const an = Math.atan2(v.y, v.x);
+      const w = 1 + Math.sin(an * 9) * 0.11 + Math.sin(an * 15 + 1.3) * 0.06;
+      a.setXYZ(i, v.x * w, v.y * w, v.z * 0.52 + Math.sin(an * 7) * 0.016);
+    }
+    lg.computeVertexNormals();
+  }
+  const lettuce = new THREE.Mesh(lg, new THREE.MeshPhysicalMaterial({
+    color: 0x5b9a37, roughness: 0.52, clearcoat: 0.45, clearcoatRoughness: 0.35, envMapIntensity: 1 }));
+  lettuce.rotation.x = -Math.PI / 2;
+  lettuce.position.set(BX, 0.252, BZ);
+  dish.add(lettuce);
+
+  // ── pain du haut, dore a l'oeuf ──────────────────────────────────────────
+  const bunTop = new THREE.Mesh(
+    lathe([[0,0],[.238,0],[.248,.020],[.246,.050],[.232,.082],[.203,.112],[.152,.136],[.086,.150],[0,.155]], 56), bunMat);
+  bunTop.position.set(BX, 0.276, BZ);
+  dish.add(bunTop);
+
+  // ── grains de sesame, poses un par un sur le dome ────────────────────────
+  const seedGeo = new THREE.SphereGeometry(1, 8, 6);
+  const seedMat = new THREE.MeshPhysicalMaterial({ color: 0xf5e6c2, roughness: 0.45, clearcoat: 0.5, envMapIntensity: 0.9 });
+  const seeds = new THREE.InstancedMesh(seedGeo, seedMat, 34);
+  {
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), pv = new THREE.Vector3(),
+          sv = new THREE.Vector3(0.017, 0.0075, 0.011), up = new THREE.Vector3(0, 1, 0), nv = new THREE.Vector3();
+    for (let i = 0; i < 34; i++){
+      const t = 0.10 + Math.random() * 0.80;
+      const h = 0.150 * t;
+      const rr = 0.246 * Math.sqrt(Math.max(0, 1 - t * t)) * 0.99;
+      const a = Math.random() * Math.PI * 2;
+      pv.set(BX + Math.cos(a) * rr, 0.276 + h + 0.004, BZ + Math.sin(a) * rr);
+      nv.set(Math.cos(a) * rr, h * 1.5, Math.sin(a) * rr).normalize();
+      q.setFromUnitVectors(up, nv);
+      m.compose(pv, q, sv);
+      seeds.setMatrixAt(i, m);
+    }
+    seeds.instanceMatrix.needsUpdate = true;
+  }
+  dish.add(seeds);
+
+  // ── la portion de frites : 34 batonnets en tas, vernis pour le gras ──────
+  const friteGeo = new THREE.BoxGeometry(0.030, 0.030, 0.215);
+  const friteMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, roughness: 0.50, clearcoat: 0.55, clearcoatRoughness: 0.30, envMapIntensity: 0.95 });
+  const frites = new THREE.InstancedMesh(friteGeo, friteMat, 34);
+  {
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
+          pv = new THREE.Vector3(), sv = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
+    for (let i = 0; i < 34; i++){
+      const lay = Math.floor(i / 9);
+      const a = (i * 2.399) % (Math.PI * 2);
+      const rr = 0.02 + Math.random() * 0.115 * (1 - lay * 0.16);
+      pv.set(0.255 + Math.cos(a) * rr, 0.078 + lay * 0.036 + Math.random() * 0.014,
+             0.015 + Math.sin(a) * rr * 0.85);
+      e.set((Math.random() - 0.5) * 0.5, a * 0.55 + (Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 0.45);
+      q.setFromEuler(e);
+      m.compose(pv, q, sv);
+      frites.setMatrixAt(i, m);
+      col.setHSL(0.098 + Math.random() * 0.022, 0.66 + Math.random() * 0.16, 0.50 + Math.random() * 0.14, THREE.SRGBColorSpace);
+      frites.setColorAt(i, col);
+    }
+    frites.instanceMatrix.needsUpdate = true;
+    if (frites.instanceColor) frites.instanceColor.needsUpdate = true;
+  }
+  dish.add(frites);
+
+  // ── ramequin de sauce ────────────────────────────────────────────────────
+  const cup = new THREE.Mesh(lathe([[0,0],[.062,0],[.070,.012],[.078,.044],[.080,.050],[.070,.050],[.066,.014],[0,.012]], 32),
+    new THREE.MeshPhysicalMaterial({ color: 0xf3f1ec, roughness: 0.14, clearcoat: 1, envMapIntensity: 1.2 }));
+  cup.position.set(-0.06, 0.052, 0.36);
+  const sauce = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.060, 0.030, 26),
+    new THREE.MeshPhysicalMaterial({ color: 0xa8140f, roughness: 0.18, clearcoat: 1, envMapIntensity: 1.3 }));
+  sauce.position.set(-0.06, 0.075, 0.36);
+  dish.add(cup, sauce);
+}
+tableGroup.add(dish);
+
+// cloche polie : c'est elle qui porte tout le rendu, elle reflete la salle
+const cloche = new THREE.Mesh(
+  lathe([[0,0],[.66,0],[.665,.045],[.645,.105],[.575,.30],[.465,.45],[.315,.555],[.150,.612],[.078,.626],[.056,.672],[.102,.708],[.077,.746],[0,.760]]),
+  new THREE.MeshPhysicalMaterial({ color: 0xe4e8ef, metalness: 1, roughness: 0.095,
+                                   envMapIntensity: 1.75, transparent: true, opacity: 1 })
+);
+tableGroup.add(cloche);
+
+// couverts
+const steel = new THREE.MeshPhysicalMaterial({ color: 0xcfd5dd, metalness: 1, roughness: 0.16, envMapIntensity: 1.5 });
+const knife = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.010, 0.40), steel);
+knife.position.set(0.86, 0.035, 0.02);
+const fork = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.010, 0.38), steel);
+fork.position.set(-0.86, 0.035, 0.02);
+tableGroup.add(knife, fork);
+
+// verre : pas de transmission (trop couteuse en temps reel ici), un clearcoat
+// tres net sur une opacite faible suffit sur fond sombre
+const glass = new THREE.Mesh(
+  lathe([[0,0],[.135,0],[.14,.012],[.045,.03],[.028,.05],[.026,.30],[.10,.335],[.155,.40],[.175,.50],[.178,.60],[.168,.60],[.16,.485],[.135,.40],[.085,.335],[.020,.30],[.020,.05],[0,.05]], 48),
+  new THREE.MeshPhysicalMaterial({ color: 0xdfe9f2, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02,
+                                   transparent: true, opacity: 0.30, envMapIntensity: 2.1, depthWrite: false })
+);
+glass.position.set(1.02, 0, -0.62);
+const wine = new THREE.Mesh(
+  lathe([[0,.36],[.125,.39],[.152,.46],[.158,.53],[0,.53]], 40),
+  new THREE.MeshPhysicalMaterial({ color: 0x66101c, roughness: 0.10, clearcoat: 1, envMapIntensity: 1.4, transparent: true, opacity: 0.94 })
+);
+wine.position.copy(glass.position);
+tableGroup.add(glass, wine);
+
+// vapeur : quelques plans additifs qui montent une fois la cloche levee
+function steamTexture(){
+  const S = 128, c = document.createElement('canvas');
+  c.width = c.height = S;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(S/2, S/2, 0, S/2, S/2, S/2);
+  g.addColorStop(0, 'rgba(255,236,214,.55)');
+  g.addColorStop(.45, 'rgba(255,225,196,.16)');
+  g.addColorStop(1, 'rgba(255,220,190,0)');
+  x.fillStyle = g; x.fillRect(0, 0, S, S);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const STEAM_N = MOB ? 8 : 14;
+const steamMat = new THREE.MeshBasicMaterial({ map: steamTexture(), transparent: true, opacity: 0,
+                                               depthWrite: false, blending: THREE.AdditiveBlending });
+const steamGeo = new THREE.PlaneGeometry(0.38, 0.38);
+const steam = [];
+for (let i = 0; i < STEAM_N; i++){
+  const m = new THREE.Mesh(steamGeo, steamMat);
+  m.userData = { a: Math.random() * Math.PI * 2, r: 0.05 + Math.random() * 0.16,
+                 sp: 0.55 + Math.random() * 0.8, off: Math.random() };
+  tableGroup.add(m);
+  steam.push(m);
+}
+
+
+/* ---------------------------------------------------------------------------
+   7ter · LA CIBLE ET LES FLECHETTES
+   La cible n'est pas modelisee : elle est PEINTE sur un disque, avec les vingt
+   secteurs, les doubles, les triples et les numeros dans leur ordre reel. Un
+   maillage de secteurs aurait coute cent fois plus cher pour un resultat moins
+   net — c'est exactement ce qu'une texture sait faire de mieux.
+   ------------------------------------------------------------------------- */
+
+const DART_ORDER = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+
+function boardTexture(){
+  const S = MOB ? 768 : 1280, c = document.createElement('canvas');
+  c.width = c.height = S;
+  const x = c.getContext('2d');
+  const C = S / 2, R = S * 0.485;
+  x.fillStyle = '#0d0f14'; x.beginPath(); x.arc(C, C, R, 0, Math.PI * 2); x.fill();
+
+  const BLK = '#14161c', CRM = '#e8dcc0', RED = '#c8102e', GRN = '#1d7a44';
+  const ring = (r0, r1, a0, a1, col) => {
+    x.beginPath(); x.moveTo(C + Math.cos(a0) * r0, C + Math.sin(a0) * r0);
+    x.arc(C, C, r1, a0, a1); x.lineTo(C + Math.cos(a1) * r0, C + Math.sin(a1) * r0);
+    x.arc(C, C, r0, a1, a0, true); x.closePath(); x.fillStyle = col; x.fill();
+  };
+  const step = Math.PI * 2 / 20;
+  for (let i = 0; i < 20; i++){
+    const a0 = -Math.PI / 2 - step / 2 + i * step, a1 = a0 + step;
+    const even = i % 2 === 0;
+    ring(R * 0.128, R * 0.60, a0, a1, even ? BLK : CRM);          // grand simple
+    ring(R * 0.60,  R * 0.655, a0, a1, even ? RED : GRN);          // triple
+    ring(R * 0.655, R * 0.925, a0, a1, even ? BLK : CRM);          // petit simple
+    ring(R * 0.925, R * 0.985, a0, a1, even ? RED : GRN);          // double
+  }
+  x.beginPath(); x.arc(C, C, R * 0.128, 0, Math.PI * 2); x.fillStyle = GRN; x.fill();
+  x.beginPath(); x.arc(C, C, R * 0.052, 0, Math.PI * 2); x.fillStyle = RED; x.fill();
+
+  x.fillStyle = '#f4efe2';
+  x.font = 'bold ' + Math.round(S * 0.052) + 'px Arial, sans-serif';
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (let i = 0; i < 20; i++){
+    const a = -Math.PI / 2 + i * step, rr = R * 0.935 + S * 0.033;
+    x.fillText(String(DART_ORDER[i]), C + Math.cos(a) * rr, C + Math.sin(a) * rr);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAXANISO;
+  return t;
+}
+
+const dartsGroup = new THREE.Group();
+dartsGroup.visible = false;
+scene.add(dartsGroup);
+
+{
+  // cerclage metal + face imprimee
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.03, 0.055, 14, 72),
+    new THREE.MeshPhysicalMaterial({ color: 0x9aa2ad, metalness: 1, roughness: 0.24, envMapIntensity: 1.5 }));
+  const back = new THREE.Mesh(new THREE.CylinderGeometry(1.03, 1.03, 0.085, 64),
+    new THREE.MeshPhysicalMaterial({ color: 0x16181f, roughness: 0.7, envMapIntensity: 0.6 }));
+  back.rotation.x = Math.PI / 2; back.position.z = -0.05;
+  const face = new THREE.Mesh(new THREE.CircleGeometry(1.0, 72),
+    new THREE.MeshPhysicalMaterial({ map: boardTexture(), roughness: 0.52, clearcoat: 0.35, envMapIntensity: 0.85 }));
+  face.position.z = 0.001;
+  dartsGroup.add(rim, back, face);
+}
+
+// trois flechettes : futs metal, pointes coniques, ailettes en croix
+const DART_N = 3;
+const darts = [];
+{
+  const barrelMat = new THREE.MeshPhysicalMaterial({ color: 0xb9c0c9, metalness: 1, roughness: 0.22, envMapIntensity: 1.6 });
+  const tipMat    = new THREE.MeshPhysicalMaterial({ color: 0x2b2f36, metalness: 1, roughness: 0.35, envMapIntensity: 1.1 });
+  const flightCols = [0xff1744, 0x00c2ff, 0xe8b33c];
+  for (let i = 0; i < DART_N; i++){
+    const g = new THREE.Group();
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.020, 0.30, 18), barrelMat);
+    barrel.rotation.x = Math.PI / 2; barrel.position.z = -0.20;
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.020, 0.13, 16), tipMat);
+    tip.rotation.x = -Math.PI / 2; tip.position.z = -0.02;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.16, 12), tipMat);
+    shaft.rotation.x = Math.PI / 2; shaft.position.z = -0.42;
+    const fMat = new THREE.MeshBasicMaterial({ color: flightCols[i], side: THREE.DoubleSide, transparent: true, opacity: 0.95 });
+    for (let k = 0; k < 2; k++){
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.135, 0.16), fMat);
+      fl.position.z = -0.55; fl.rotation.y = Math.PI / 2; fl.rotation.z = k * Math.PI / 2;
+      g.add(fl);
+    }
+    g.add(barrel, tip, shaft);
+    dartsGroup.add(g);
+    darts.push(g);
+  }
+}
+
+const DART_HIT = [
+  { x:  0.00, y:  0.62, delay: 0.00 },   // triple 20
+  { x: -0.30, y:  0.30, delay: 0.16 },
+  { x:  0.22, y: -0.10, delay: 0.32 }
+];
+
+/* ---------------------------------------------------------------------------
+   8 · CHAINE POST — bloom seul, puis tone map
+   ------------------------------------------------------------------------- */
+
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {
+  type: THREE.HalfFloatType, samples: MOB ? 2 : 4     // MSAA materiel, pas de FXAA baveux
+}));
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.42, 0.62, 0.92);
+bloom.highPassUniforms.smoothWidth.value = 0.32;      // 0.01 par defaut decoupe net
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// Tramage final. Sur un fond quasi noir, 256 niveaux par canal ne suffisent pas
+// : le degrade monte par paliers et l'oeil les lit comme des hachures autour de
+// chaque source. Un bruit ordonne de +/- un demi-niveau casse les paliers sans
+// se voir. Il vit APRES le tone map, en espace d'affichage — avant, la courbe
+// l'ecraserait.
+composer.addPass(new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(1, 1) } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform vec2 uRes; varying vec2 vUv;
+    float bayer(vec2 p){
+      vec2 f = floor(mod(p, 4.0));
+      float i = f.y * 4.0 + f.x;
+      float m = 0.0;
+      if(i== 0.0) m= 0.0;  else if(i== 1.0) m= 8.0;  else if(i== 2.0) m= 2.0;  else if(i== 3.0) m=10.0;
+      else if(i== 4.0) m=12.0; else if(i== 5.0) m= 4.0; else if(i== 6.0) m=14.0; else if(i== 7.0) m= 6.0;
+      else if(i== 8.0) m= 3.0; else if(i== 9.0) m=11.0; else if(i==10.0) m= 1.0; else if(i==11.0) m= 9.0;
+      else if(i==12.0) m=15.0; else if(i==13.0) m= 7.0; else if(i==14.0) m=13.0; else m= 5.0;
+      return m / 16.0 - 0.5;
+    }
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      c.rgb += bayer(vUv * uRes) / 255.0;
+      gl_FragColor = c;
+    }`
+}));
+
+/* ---------------------------------------------------------------------------
+   9 · LES PLATEAUX
+   ------------------------------------------------------------------------- */
+
+const stages = Array.prototype.map.call(document.querySelectorAll('[data-stage]'), el => ({
+  el, key: el.dataset.stage, cover: 0, prog: 0
+}));
+
+function readStages(){
+  const vh = innerHeight || 1;
+  let best = null, bestCover = 0;
+  for (const s of stages){
+    const r = s.el.getBoundingClientRect();
+    s.cover = clamp01((Math.min(r.bottom, vh) - Math.max(r.top, 0)) / vh);
+    s.prog = clamp01(-r.top / Math.max(1, r.height - vh));
+    if (s.cover > bestCover){ bestCover = s.cover; best = s; }
+  }
+  return { best, alpha: sstep(0.03, 0.24, bestCover) };
+}
+
+/* ---------------------------------------------------------------------------
+   10 · CHOREGRAPHIES — chacune fonction pure de sa progression
+   ------------------------------------------------------------------------- */
+
+const _v = new THREE.Vector3();
+const _tg = new THREE.Vector3();
+
+// Recul proportionnel au manque de largeur. En 16/10 et au-dela, k vaut 1 et le
+// chemin de camera est joue tel quel ; en portrait il recule jusqu'a 2,4 fois.
+function frameFor(tx, ty, tz, maxK, lift){
+  const k = Math.min(maxK || 2.0, Math.max(1, 1.6 / Math.max(0.30, camera.aspect)));
+  if (k > 1.001){
+    camera.position.set(tx + (camera.position.x - tx) * k,
+                        ty + (camera.position.y - ty) * k,
+                        tz + (camera.position.z - tz) * k);
+  }
+  // On vise SOUS le sujet de la hauteur qu'occupe la legende : le sujet remonte
+  // d'autant a l'ecran. Mesure a chaque frame, donc juste sur toutes les
+  // hauteurs de fenetre — telephone bas, paysage, apercu dans une application.
+  if (lift){
+    const d = Math.hypot(camera.position.x - tx, camera.position.y - ty, camera.position.z - tz);
+    const visH = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+    ty -= lift * 0.5 * visH;
+  }
+  camera.lookAt(tx, ty, tz);
+}
+
+let curStage = null;
+function capLift(){
+  if (!curStage) return 0;
+  const c = curStage.querySelector('.stage-in');
+  if (!c) return 0;
+  return clamp01(((c.getBoundingClientRect().height + 22) / (innerHeight || 1)) - 0.10);
+}
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s1 = new THREE.Vector3(1,1,1);
+let spin = 0, intro = 0, introT0 = 0;
+
+// cadrage automatique : le mot occupe toujours la meme part de la largeur,
+// quelle que soit la fenetre. Sans ca il deborde en portrait et se perd en 21:9.
+function fitDistance(worldW, frac){
+  const halfW = (worldW * 0.5) / frac;
+  const halfH = halfW / Math.max(0.35, camera.aspect);
+  return { dist: halfH / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)), halfH };
+}
+
+function chapterWord(p){
+  wordGroup.visible = true;
+  ball.visible = true;
+  ballShadow.visible = false;
+
+  // On ne DEVINE plus la place disponible : on la MESURE. Le bloc de copie est
+  // lu a chaque frame, la bande libre au-dessus est ce qui reste, et le mot est
+  // centre dedans. Si la bande est trop courte — fenetre basse, telephone en
+  // paysage, apercu dans une application — le mot se retrecit jusqu'a rentrer.
+  // C'est la seule facon d'etre juste sur toutes les hauteurs d'ecran.
+  const vhPx = innerHeight || 1;
+  const copyPx = heroCopy ? heroCopy.getBoundingClientRect().height : vhPx * 0.45;
+  const availPx = Math.max(90, vhPx - copyPx - 16);
+
+  let frac = MOB ? 0.90 : 0.74;
+  let f = fitDistance(WORD_W, frac);
+  let ppw = vhPx / (2 * f.halfH);
+  const lockPx = (WORD.h || 3) * ppw;
+  const maxPx = availPx * 0.86;
+  if (lockPx > maxPx){
+    frac = frac * (maxPx / lockPx);
+    f = fitDistance(WORD_W, frac);
+    ppw = vhPx / (2 * f.halfH);
+  }
+
+  const rise = (vhPx * 0.5 - availPx * 0.5) / ppw;
+  wordGroup.position.set(0, rise, 0);
+
+  camera.position.set(lerp(-0.30, 0.30, p) * (MOB ? 0.4 : 1), lerp(0.16, -0.16, p), f.dist * (1 - p * 0.06));
+  camera.lookAt(0, 0, 0);
+
+  // Le mot se composait sur le defilement : au chargement il n'etait qu'un
+  // nuage, et il ne devenait lisible qu'au moment ou on le quittait deja. Il se
+  // compose maintenant sur une horloge, des l'ouverture, puis il TIENT — le
+  // defilement ne pilote plus que sa sortie.
+  const b = intro * intro * (3 - 2 * intro);
+  wordUni.uBuild.value = b;
+  wordUni.uOut.value   = sstep(0.62, 1.00, p);
+  const op = 1 - sstep(0.74, 0.98, p) * 0.96;
+  if (beadMesh)  beadMesh.material.opacity  = op;
+  if (beadMesh2) beadMesh2.material.opacity = op;
+
+  // le O du mot EST la boule, a la hauteur de capitale exacte
+  const R = WORD.ballR * b * (1 + wordUni.uOut.value * 0.25);
+  ball.position.set(WORD.ballX, WORD.ballY + rise, 0.02);
+  ball.scale.setScalar(Math.max(0.0001, R));
+  ball.rotation.set(0.26 + p * 0.30, -0.22 + spin * 0.55 + p * 0.7, -0.10);
+
+  scene.background.copy(BG.word);
+  setFog(BG.word, 1, 100000);
+}
+
+function chapterStrike(p){
+  strikeGroup.visible = true;
+  ball.visible = true;
+  ballShadow.visible = true;
+  wordGroup.visible = false;
+
+  const cz = lerp(5.6, -6.4, sstep(0, 1, p));
+  camera.position.set(lerp(0.9, 0.1, sstep(0, .6, p)), lerp(1.35, 0.92, sstep(0, .7, p)), cz);
+  frameFor(0, 0.42, lerp(-3.5, -14.6, sstep(0, .9, p)), 2.0, capLift());
+
+  const run = sstep(0, 0.46, p);
+  const bz = lerp(3.4, -13.4, run);
+  const hook = Math.pow(run, 2.6) * -0.62 + 0.34 * (1 - run);
+  ball.scale.setScalar(0.42);
+  ball.position.set(hook, 0.42, bz);
+  ball.rotation.set(-run * 46, -0.5 - run * 1.4, 0);
+  ballShadow.position.set(hook, 0.012, bz);
+  ballShadow.scale.setScalar(0.42);
+  ballShadow.material.opacity = 0.9;
+
+  // impulsion deterministe amortie : l'energie tombe, elle ne s'arrete pas net
+  const hit = clamp01((p - 0.46) / 0.42);
+  for (let i = 0; i < PIN_N; i++){
+    const q0 = PIN_BASE[i];
+    const fq = clamp01((hit - q0.delay) / (1 - q0.delay));
+    const damp = 1 - Math.exp(-3.4 * fq);
+    const fy = Math.max(0, q0.vy * damp - 5.6 * fq * fq);
+    _v.set(q0.x + q0.vx * damp * 0.5, Math.max(0, fy * 0.36), -14.0 + q0.z + q0.vz * damp * 0.55);
+    _e.set(q0.spin * damp * 0.5, q0.spin * damp * 0.3, q0.spin * damp * 0.42);
+    _q.setFromEuler(_e);
+    _m.compose(_v, _q, _s1);
+    pins.setMatrixAt(i, _m);
+  }
+  pins.instanceMatrix.needsUpdate = true;
+  scene.background.copy(BG.strike);
+  setFog(BG.strike, 9, 44);
+}
+
+function chapterBreak(p){
+  breakGroup.visible = true;
+  ball.visible = false;
+  ballShadow.visible = false;
+  wordGroup.visible = false;
+
+  const u = sstep(0, 1, p);
+  const port = clamp01((1.25 - camera.aspect) / 0.75);   // 0 en paysage, 1 en portrait
+  const lx = lerp(-4.6, -1.6, u), ly = lerp(3.0, 4.3, u), lz = lerp(4.4, 5.0, u);   // rig paysage
+  const px = lerp(-8.2, -5.6, u), py = lerp(3.4, 4.6, u), pz = lerp(1.4, 1.1, u);   // rig portrait, dans l'axe
+  camera.position.set(lerp(lx, px, port), lerp(ly, py, port), lerp(lz, pz, port));
+  frameFor(lerp(0.1, 0.9, u), 0, 0, 1.25, capLift());
+
+  const run = sstep(0, 0.36, p);
+  const cx = lerp(-2.1, 1.15 - BR * 2.1, run);
+  cueBall.position.set(cx, BR, 0);
+  cueBall.rotation.z = -(cx + 2.1) / BR;
+
+  const hit = clamp01((p - 0.36) / 0.5);
+  for (let i = 0; i < RACK.length; i++){
+    const r = RACK[i];
+    const fr = clamp01((hit - r.delay) / (1 - r.delay));
+    const d = r.speed * (1 - Math.exp(-3.1 * fr)) * 0.62;
+    const n = Math.hypot(r.dirx, r.dirz) || 1;
+    const ux = r.dirx / n, uz = r.dirz / n;
+    const b = poolBalls[i];
+    b.position.set(
+      Math.max(-3.65, Math.min(3.65, r.x + ux * d)), BR,
+      Math.max(-1.72, Math.min(1.72, r.z + uz * d))
+    );
+    b.rotation.set(-uz * d / BR, 0, ux * d / BR);
+  }
+  scene.background.copy(BG.brk);
+  setFog(BG.brk, 5, 26);
+}
+
+
+function chapterTable(p){
+  tableGroup.visible = true;
+  warmKey.intensity = 2.6; warmFill.intensity = 1.5;
+  rimA.intensity = 0.5; rimB.intensity = 0.35; key.intensity = 0.7;
+
+  const u = sstep(0, 1, p);
+  camera.position.set(lerp(-0.62, 0.80, u), lerp(1.30, 0.88, u), lerp(2.55, 1.98, u));
+  frameFor(0, lerp(0.28, 0.22, u), 0, 2.15, capLift());
+
+  // la cloche se leve, s'incline et sort du cadre : c'est le seul geste du plan
+  const lift = sstep(0.30, 0.64, p);
+  const away = sstep(0.58, 1.0, p);
+  cloche.position.set(away * -0.34, 0.02 + lift * 1.05 + away * 0.55, away * 0.30);
+  cloche.rotation.set(0, p * 0.5, lift * 0.24 + away * 0.30);
+  cloche.material.opacity = 1 - away * 0.9;
+  cloche.visible = away < 0.995;
+
+  // le plat n'existe qu'une fois decouvert : avant, il est sous la cloche
+  const reveal = sstep(0.42, 0.72, p);
+  dish.scale.setScalar(0.72 + reveal * 0.28);
+  dish.position.y = (1 - reveal) * -0.03;
+
+  // la vapeur ne part qu'apres, et elle monte, elle ne clignote pas
+  const st = sstep(0.58, 0.80, p);
+  steamMat.opacity = st * (1 - sstep(0.94, 1.0, p)) * 0.75;
+  for (let i = 0; i < steam.length; i++){
+    const d = steam[i].userData;
+    const t = (d.off + (p - 0.60) * d.sp * 2.4 + wordUni.uTime.value * 0.10 * d.sp) % 1;
+    const a = d.a + t * 1.6;
+    steam[i].position.set(-0.12 + Math.cos(a) * d.r * (0.4 + t), 0.40 + t * 0.72, 0.02 + Math.sin(a) * d.r * (0.4 + t));
+    steam[i].scale.setScalar(0.45 + t * 1.5);
+    steam[i].quaternion.copy(camera.quaternion);
+  }
+
+  scene.background.copy(BG.table);
+  setFog(BG.table, 2.6, 12);
+}
+
+
+function chapterDarts(p){
+  dartsGroup.visible = true;
+
+  const u = sstep(0, 1, p);
+  camera.position.set(lerp(-1.25, 0.55, u), lerp(0.75, 0.28, u), lerp(3.35, 2.35, u));
+  frameFor(0, lerp(0.10, 0.02, u), 0, 1.9, capLift());
+
+  dartsGroup.rotation.y = lerp(0.26, -0.10, u);
+  dartsGroup.rotation.x = lerp(-0.10, 0.02, u);
+
+  // chaque flechette part de derriere l'epaule, se plante, puis vibre et se
+  // stabilise : l'amortissement est analytique, donc rejouable a l'identique
+  for (let i = 0; i < DART_N; i++){
+    const h = DART_HIT[i];
+    const f = clamp01((p - 0.14 - h.delay) / 0.30);
+    const e = 1 - Math.pow(1 - f, 3);
+    const wob = f > 0 && f < 1 ? 0 : Math.exp(-9 * Math.max(0, (p - 0.14 - h.delay - 0.30) * 6)) * Math.sin((p - 0.14 - h.delay) * 90) * 0.05;
+    darts[i].position.set(
+      lerp(h.x - 0.9 - i * 0.25, h.x, e),
+      lerp(h.y + 1.5 + i * 0.3, h.y, e) + (1 - e) * 0.0,
+      lerp(3.4, 0.10, e)
+    );
+    darts[i].rotation.set(lerp(-0.55, wob, e), lerp(0.5, wob * 0.6, e), lerp(0.9, 0, e));
+    darts[i].visible = f > 0.001;
+  }
+
+  scene.background.copy(BG.strike);
+  setFog(BG.strike, 9, 44);
+}
+
+/* ---------------------------------------------------------------------------
+   11 · BOUCLE
+   ------------------------------------------------------------------------- */
+
+let W = 0, H = 0;
+function resize(){
+  // innerWidth/innerHeight plutot que clientWidth : sur mobile la barre d'URL
+  // fait varier la boite de l'element fixe et un aspect perime deforme toute
+  // la scene — c'est ce qui etirait les quilles a la verticale.
+  const w = Math.max(1, Math.round(innerWidth)), h = Math.max(1, Math.round(innerHeight));
+  if (w === W && h === H) return;
+  W = w; H = h;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setPixelRatio(dprNow);
+  renderer.setSize(w, h, false);
+  composer.setSize(w, h);
+  bloom.setSize(w, h);
+  for (const pass of composer.passes){
+    if (pass.uniforms && pass.uniforms.uRes) pass.uniforms.uRes.value.set(w * dprNow, h * dprNow);
+  }
+}
+
+const FADE = 150;
+let prev = 0, alphaShown = -1, cleared = false, maskShown = '';
+let dprNow = DPR, accT = 0, accN = 0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0.016;
+  prev = now;
+  if (!RM){ spin += dt * 0.22; wordUni.uTime.value += dt; }
+  // L'assemblage suit l'HORLOGE, pas le cumul des dt. Le dt est plafonne a 50 ms
+  // pour proteger la physique des chapitres ; s'en servir ici faisait durer la
+  // construction du mot vingt secondes sur un appareil lent au lieu d'une
+  // seconde et demie. Une duree affichee doit se mesurer en temps reel.
+  if (WORD.ready){
+    if (!introT0) introT0 = now;
+    intro = RM ? 1 : clamp01((now - introT0) / 1500);
+  }
+
+  const st = readStages();
+  const a = st.alpha;
+  if (Math.abs(a - alphaShown) > 0.004){ canvas.style.opacity = a.toFixed(3); alphaShown = a; }
+
+  // Le canvas est plein ecran alors que le plateau n'occupe qu'une bande : il
+  // faut borner le rendu. Une decoupe nette (clip-path) coupait les perles au
+  // rasoir et se lisait comme un calque noir qui apparait et disparait. On passe
+  // donc par un MASQUE a bords fondus : la scene s'eteint progressivement sur
+  // 150 px de part et d'autre du plateau, et quand le plateau remplit la fenetre
+  // le masque est retire — cout nul le reste du temps.
+  if (st.best){
+    const vh2 = innerHeight || 1;
+    const r = st.best.el.getBoundingClientRect();
+    const q = v => Math.round(v / 4) * 4;
+    let mask = 'none';
+    if (r.top - FADE > 0 || r.bottom + FADE < vh2){
+      mask = 'linear-gradient(to bottom, rgba(0,0,0,0) ' + q(r.top - FADE) + 'px, rgba(0,0,0,1) ' +
+             q(r.top) + 'px, rgba(0,0,0,1) ' + q(r.bottom) + 'px, rgba(0,0,0,0) ' +
+             q(r.bottom + FADE) + 'px)';
+    }
+    if (mask !== maskShown){
+      canvas.style.webkitMaskImage = mask;
+      canvas.style.maskImage = mask;
+      maskShown = mask;
+    }
+  }
+
+  if (a < 0.01 || !st.best){
+    // Rien a l'ecran : on cache tout ET on efface le tampon. Sortir sans
+    // effacer laisserait la derniere image collee des que l'opacite remonte.
+    if (!cleared){
+      wordGroup.visible = strikeGroup.visible = breakGroup.visible = tableGroup.visible = false;
+      dartsGroup.visible = false;
+      ball.visible = ballShadow.visible = false;
+      renderer.setRenderTarget(null); renderer.clear();
+      cleared = true;
+    }
+    return;
+  }
+  cleared = false;
+  curStage = st.best.el;
+  resize();
+
+  wordGroup.visible = false; strikeGroup.visible = false; breakGroup.visible = false;
+  tableGroup.visible = false; dartsGroup.visible = false;
+  ball.visible = false; ballShadow.visible = false;
+  if (st.best.key !== 'table'){
+    warmKey.intensity = 0; warmFill.intensity = 0;
+    rimA.intensity = 2.6; rimB.intensity = 2.2; key.intensity = 1.7;
+  }
+
+  if (st.best.key === 'ball')        chapterWord(st.best.prog);
+  else if (st.best.key === 'strike') chapterStrike(st.best.prog);
+  else if (st.best.key === 'break')  chapterBreak(st.best.prog);
+  else if (st.best.key === 'table')  chapterTable(st.best.prog);
+  else if (st.best.key === 'darts')  chapterDarts(st.best.prog);
+
+  composer.render();
+
+  // Qualite adaptative : si la moyenne depasse 22 ms sur 45 images, on descend
+  // d'un cran de densite de pixels. L'oeil pardonne un pixel un peu gros,
+  // jamais une saccade.
+  accT += dt; accN++;
+  if (accN >= 45){
+    if (accT / accN > 0.020 && dprNow > 0.9){
+      dprNow = Math.max(0.9, dprNow - 0.2);
+      renderer.setPixelRatio(dprNow);
+      W = 0; H = 0; resize();
+    }
+    accT = 0; accN = 0;
+  }
+}
+
+resize();
+requestAnimationFrame(frame);
+addEventListener('resize', resize, { passive: true });
+
+</script>
+</body>
+</html>
